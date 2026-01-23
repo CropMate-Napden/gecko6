@@ -49,7 +49,7 @@ const generateContentWithFallback = async (request: Omit<GenerateContentRequest,
 
 // --- 3. REFACTORED API CALLS ---
 
-export const analyzeCropImage = async (base64Image: string): Promise<AnalysisResult> => {
+export const analyzeCropImage = async (base64Image: string, language: string): Promise<AnalysisResult> => {
   const systemInstruction = `
     You are an expert agronomist, plant pathologist, and agricultural economist.
     Analyze the provided image of a crop or plant with "Chain-of-Thought" reasoning.
@@ -58,7 +58,7 @@ export const analyzeCropImage = async (base64Image: string): Promise<AnalysisRes
     3. **Impact Analysis:** Estimate potential yield loss if untreated.
     4. **Treatment & Pricing:** Recommend treatments and estimate current market prices.
     5. **Action Plan:** Define the single "Next Best Step".
-    Return the result in a strict JSON format.
+    Return the result in a strict JSON format, with all text translated to the language code: ${language}.
   `;
 
   const request = {
@@ -111,11 +111,11 @@ export const analyzeCropImage = async (base64Image: string): Promise<AnalysisRes
   return JSON.parse(response.text.trim()) as AnalysisResult;
 };
 
-export const chatWithGemini = async (messages: ChatMessage[]): Promise<string> => {
+export const chatWithGemini = async (messages: ChatMessage[], language: string): Promise<string> => {
   const request = {
     contents: messages.map(m => ({ role: m.role, parts: m.parts })),
     config: {
-      systemInstruction: "You are CropMate AI Chatbot, an advanced agricultural assistant. You can analyze images, predict yield impacts, and suggest treatments with pricing. You can also manage the user's to-do list. Be professional, supportive, and data-driven."
+      systemInstruction: `You are CropMate AI Chatbot, an advanced agricultural assistant. Respond in the language with this code: ${language}. You can analyze images, predict yield impacts, and suggest treatments with pricing. You can also manage the user's to-do list. Be professional, supportive, and data-driven.`
     }
   };
   
@@ -123,11 +123,11 @@ export const chatWithGemini = async (messages: ChatMessage[]): Promise<string> =
   return response.text || "I couldn't process that request.";
 };
 
-export const analyzeHistory = async (history: HistoryItem[]): Promise<HistoryAnalysisResult> => {
+export const analyzeHistory = async (history: HistoryItem[], language: string): Promise<HistoryAnalysisResult> => {
   const systemInstruction = `
     You are an expert agricultural AI assistant. Analyze the provided history of crop analyses.
     Identify patterns, provide an overall summary, offer actionable recommendations, and predict future needed actions.
-    Always return your analysis in a structured JSON format.
+    Always return your analysis in a structured JSON format, with all text translated to the language code: ${language}.
   `;
 
   const historySummary = history.map(item => ({

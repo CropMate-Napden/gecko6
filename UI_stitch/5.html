@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CropMate AI Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#10b77f",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#10221c",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab {
+            color: #10b77f;
+        }
+        .ios-bottom-nav {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#111816]">
+<!-- Main Container (Phone Form Factor) -->
+<div class="relative mx-auto flex min-h-screen w-full max-w-[430px] flex-col overflow-x-hidden bg-background-light pb-24 dark:bg-background-dark">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-20 flex items-center justify-between bg-white/80 px-4 py-4 backdrop-blur-md dark:bg-background-dark/80">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 overflow-hidden rounded-full border-2 border-primary/20">
+<div class="h-full w-full bg-cover bg-center" data-alt="User profile portrait smiling" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDT3UldHLw7qqUz4v1a2IxyNtxl0m8bjKbBsvOlhoRzFAUHIsBRPhlQHkTvYT88CJUWBqELSDUUX-Q9wz9ikw2f9Vezx7y7Gc3KRdfe0-V5rRG-XP4q7fMjbEgTAKsnPTy7lCGziSosoUlnFXmiLp3siSNjD6dh_8Ay1XrgcsOAz64mMnbNzVFmJhuGJ9atxv_Nr1EF30oGHdQtyT3a8TSCPgxxUhMzusmWC1qZhb6tw0RRXVu6gZ2nTmP-W1k3fYML8SHP6dq-w-cK');"></div>
+</div>
+<div>
+<p class="text-xs font-medium text-[#61897c]">Welcome back,</p>
+<h2 class="text-lg font-bold leading-tight tracking-tight text-[#111816] dark:text-white">Alex Johnson</h2>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-sm dark:bg-white/10">
+<span class="material-symbols-outlined text-[#111816] dark:text-white">notifications</span>
+</button>
+</div>
+</header>
+<!-- Weather Quick View -->
+<div class="px-4 pt-4">
+<div class="flex items-center justify-between rounded-xl bg-gradient-to-r from-primary to-[#0d9466] p-4 text-white shadow-lg">
+<div class="flex flex-col">
+<span class="text-sm font-medium opacity-90">Today in Salinas, CA</span>
+<span class="text-3xl font-bold">24°C</span>
+<span class="text-sm">Mostly Sunny • Humidity 65%</span>
+</div>
+<div class="text-5xl">
+<span class="material-symbols-outlined !text-5xl">wb_sunny</span>
+</div>
+</div>
+</div>
+<!-- Horizontal Stats Scroller -->
+<div class="flex gap-4 overflow-x-auto p-4 scrollbar-hide">
+<div class="flex min-w-[140px] flex-col gap-2 rounded-xl bg-white p-4 shadow-sm dark:bg-white/5">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-primary">water_drop</span>
+<span class="text-xs font-semibold text-[#e72e08]">-2%</span>
+</div>
+<p class="text-sm font-medium text-[#61897c]">Soil Moisture</p>
+<p class="text-xl font-bold text-[#111816] dark:text-white">42%</p>
+</div>
+<div class="flex min-w-[140px] flex-col gap-2 rounded-xl bg-white p-4 shadow-sm dark:bg-white/5">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-primary">thermostat</span>
+<span class="text-xs font-semibold text-[#07882e]">+1%</span>
+</div>
+<p class="text-sm font-medium text-[#61897c]">Ambient Temp</p>
+<p class="text-xl font-bold text-[#111816] dark:text-white">24°C</p>
+</div>
+<div class="flex min-w-[140px] flex-col gap-2 rounded-xl bg-white p-4 shadow-sm dark:bg-white/5">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-primary">wb_sunny</span>
+<span class="text-xs font-semibold text-[#61897c]">0%</span>
+</div>
+<p class="text-sm font-medium text-[#61897c]">UV Index</p>
+<p class="text-xl font-bold text-[#111816] dark:text-white">Moderate</p>
+</div>
+</div>
+<!-- Section Header: AI Insights -->
+<div class="flex items-center justify-between px-4 pt-2">
+<h2 class="text-lg font-bold tracking-tight text-[#111816] dark:text-white">AI Insights</h2>
+<button class="text-sm font-semibold text-primary">See All</button>
+</div>
+<!-- AI Insight Featured Card -->
+<div class="p-4 @container">
+<div class="flex flex-col items-stretch justify-start overflow-hidden rounded-xl bg-white shadow-sm dark:bg-white/5">
+<div class="aspect-video w-full bg-cover bg-center" data-alt="Lush green corn field rows" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC3Ql_oYbbnEdq3-fPUL4VDd5TT40hI2P0lX90NSebmtteuhtww4fO2PGfVIxMKXuS0Z6bgPNEBTj8ktYddxXPhY80A3mBLurKCIadmpVGqjTvGe6k3XB1OMzSNGVRskZtGZ-4oKEEN3dFWyeOqqpPGHRnJ-QrG-YjqR8cS1ENmaK_4X5O-1shI7960vRzoTcKT-x2Hx8Mzyl07CHZphBiRbvWcUXAPqh3Ijidx7pseGhJGRtRVv2lNbTzmiKYFCx0enFsLzJRM1MyL');"></div>
+<div class="flex flex-col gap-2 p-4">
+<div class="flex items-center gap-2">
+<span class="flex h-2 w-2 rounded-full bg-primary"></span>
+<p class="text-lg font-bold leading-tight tracking-tight text-[#111816] dark:text-white">Crop Health: Optimal</p>
+</div>
+<p class="text-sm leading-relaxed text-[#61897c]">Your corn fields are showing 98% health index. Keep up the irrigation schedule for the next 48 hours.</p>
+<button class="mt-2 flex h-10 w-full items-center justify-center rounded-lg bg-primary text-sm font-bold text-white shadow-md shadow-primary/20">
+                        View Detailed Report
+                    </button>
+</div>
+</div>
+</div>
+<!-- Section Header: Recent Scans -->
+<div class="flex items-center justify-between px-4 pt-2">
+<h2 class="text-lg font-bold tracking-tight text-[#111816] dark:text-white">Recent Scans</h2>
+<button class="text-sm font-semibold text-primary">History</button>
+</div>
+<!-- Recent Scans List -->
+<div class="flex flex-col gap-3 p-4">
+<!-- Scan Item 1 -->
+<div class="flex items-center gap-4 rounded-xl bg-white p-3 shadow-sm dark:bg-white/5">
+<div class="h-16 w-16 shrink-0 rounded-lg bg-cover bg-center" data-alt="Close up of a healthy leaf" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC0Do0-fn1qBneWELBx-tfCqjj0kc23AypNqy9aJVSbSJK8L5CmcUgHU9YF6kJDXtGrxE08U0qD_fRspTFpY-ifETCRf9zbjbXlGJUuDi6JgwJb4rn26n_wEjSMFszUs69aCnVMfqFqQAQ8g6BoOzc--AxsQ7EIn7i3ifbq471zY9JujN-tFKqVHnQOK48Sl9uIAgYGHNaUfWrZQvynOJQsMSumc3CqTuL9yEsB69I70Hp2fqCb1ZUSLkYMesoWjTZo80IkDtMGOeHs');"></div>
+<div class="flex grow flex-col">
+<div class="flex items-center justify-between">
+<p class="font-bold text-[#111816] dark:text-white">North Field - Corn</p>
+<span class="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary">HEALTHY</span>
+</div>
+<p class="text-xs text-[#61897c]">Today, 10:24 AM</p>
+<p class="mt-1 text-xs font-medium text-[#111816] dark:text-white/80">No pathogens detected.</p>
+</div>
+<span class="material-symbols-outlined text-[#61897c]">chevron_right</span>
+</div>
+<!-- Scan Item 2 -->
+<div class="flex items-center gap-4 rounded-xl bg-white p-3 shadow-sm dark:bg-white/5">
+<div class="h-16 w-16 shrink-0 rounded-lg bg-cover bg-center" data-alt="Plant leaf with yellow spots" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAYncMRLWtEb9x57kPXKW5VfVtVPZUxpN07thmF4EHt69F-mm8fXgwtUPvVjrBRM9HAzWyPiqSlgIOb9QjJxg3qDRVo8c8ldgW0xsL41JRxLe3dcCGLHf9i1gtDEJ9q0JJgJRo1ymfghUTNVhsvOG1Sxiq8y8Pa4a4SKr_WAvex3LGMy5XRE8I1aDycR_do1F3eVPXgz70OO4a2qq6aQXIH_ActgKJkN5qMcqc9jlvzPc3YDBaRc0go-xaJExxCOfsBflSlDoxdYbDu');"></div>
+<div class="flex grow flex-col">
+<div class="flex items-center justify-between">
+<p class="font-bold text-[#111816] dark:text-white">East Sector - Tomato</p>
+<span class="rounded-full bg-orange-100 px-2 py-0.5 text-[10px] font-bold text-orange-600">WARNING</span>
+</div>
+<p class="text-xs text-[#61897c]">Yesterday, 4:15 PM</p>
+<p class="mt-1 text-xs font-medium text-[#111816] dark:text-white/80">Early blight symptoms detected.</p>
+</div>
+<span class="material-symbols-outlined text-[#61897c]">chevron_right</span>
+</div>
+</div>
+<!-- iOS Bottom Navigation Bar -->
+<nav class="ios-bottom-nav fixed bottom-0 left-0 right-0 mx-auto max-w-[430px] border-t border-[#61897c]/10 bg-white/95 px-6 pt-2 backdrop-blur-md dark:bg-background-dark/95">
+<div class="relative flex h-16 items-center justify-between">
+<!-- Nav Item 1 -->
+<button class="flex flex-col items-center gap-1 active-tab">
+<span class="material-symbols-outlined fill-1">home</span>
+<span class="text-[10px] font-bold">Home</span>
+</button>
+<!-- Nav Item 2 -->
+<button class="flex flex-col items-center gap-1 text-[#61897c]">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="text-[10px] font-bold">Fields</span>
+</button>
+<!-- Center FAB Spacer -->
+<div class="w-12"></div>
+<!-- Nav Item 3 -->
+<button class="flex flex-col items-center gap-1 text-[#61897c]">
+<span class="material-symbols-outlined">map</span>
+<span class="text-[10px] font-bold">Map</span>
+</button>
+<!-- Nav Item 4 -->
+<button class="flex flex-col items-center gap-1 text-[#61897c]">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-bold">Settings</span>
+</button>
+<!-- Elevated Center FAB -->
+<div class="absolute -top-10 left-1/2 -translate-x-1/2">
+<button class="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-primary/40 ring-4 ring-background-light dark:ring-background-dark">
+<span class="material-symbols-outlined !text-3xl">photo_camera</span>
+</button>
+</div>
+</div>
+</nav>
+</div>
+</body></html>

@@ -13,6 +13,7 @@ import { analyzeCropImage } from './services/geminiService';
 import { AnalysisResult, AppState, HistoryItem } from './types';
 import { supabase } from './services/supabaseService';
 import { Session } from '@supabase/supabase-js';
+import { useLanguage } from './contexts/LanguageContext';
 
 const pageVariants = {
   initial: { opacity: 0, y: 20 },
@@ -26,7 +27,45 @@ const pageTransition = {
   duration: 0.5,
 };
 
+export type Language = {
+  code: string;
+  name: string;
+};
+
+export const supportedLanguages: Language[] = [ // Added export here
+  { code: 'en', name: 'English' },
+  { code: 'hi', name: 'Hindi' },
+  { code: 'bn', name: 'Bengali' },
+  { code: 'mr', name: 'Marathi' },
+  { code: 'te', name: 'Telugu' },
+  { code: 'ta', name: 'Tamil' },
+  { code: 'gu', name: 'Gujarati' },
+  { code: 'ur', name: 'Urdu' },
+  { code: 'kn', name: 'Kannada' },
+  { code: 'or', name: 'Odia' },
+  { code: 'ml', name: 'Malayalam' },
+  { code: 'pa', name: 'Punjabi' },
+  { code: 'as', name: 'Assamese' },
+  { code: 'mai', name: 'Maithili' },
+  { code: 'sat', name: 'Santali' },
+  { code: 'ks', name: 'Kashmiri' },
+  { code: 'ne', name: 'Nepali' },
+  { code: 'sd', name: 'Sindhi' },
+  { code: 'kok', name: 'Konkani' },
+  { code: 'doi', name: 'Dogri' },
+  { code: 'mni', name: 'Manipuri' },
+  { code: 'es', name: 'Spanish' },
+  { code: 'fr', name: 'French' },
+  { code: 'de', name: 'German' },
+  { code: 'zh', name: 'Chinese' },
+  { code: 'ja', name: 'Japanese' },
+  { code: 'ar', name: 'Arabic' },
+  { code: 'ru', name: 'Russian' },
+  { code: 'pt', name: 'Portuguese' },
+];
+
 const App: React.FC = () => {
+  const { t, currentLanguage } = useLanguage();
   const [state, setState] = useState<AppState>(AppState.IDLE);
   const [capturedImage, setCapturedImage] = useState<string | null>(null);
   const [analysis, setAnalysis] = useState<AnalysisResult | null>(null);
@@ -142,7 +181,7 @@ const App: React.FC = () => {
     setError(null);
 
     try {
-      const result = await analyzeCropImage(base64);
+      const result = await analyzeCropImage(base64, currentLanguage);
       setAnalysis(result);
       setState(AppState.RESULT);
       await saveToHistory(base64, result);
@@ -151,7 +190,7 @@ const App: React.FC = () => {
       setError(err.message || "Failed to analyze image. Please try again.");
       setState(AppState.ERROR);
     }
-  }, [session, history]);
+  }, [session, history, currentLanguage]);
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -212,14 +251,14 @@ const App: React.FC = () => {
                 return (
                   <div className="max-w-4xl w-full text-center py-12 px-6">
                     <div className="inline-block mb-4 px-4 py-1.5 bg-emerald-900/30 border border-emerald-800 rounded-full text-emerald-400 text-sm font-semibold tracking-wide uppercase shadow-sm">
-                      AI-Powered Agriculture
+                      {t('tagline')}
                     </div>
                     <h1 className="text-5xl md:text-7xl font-extrabold text-white mb-6 tracking-tight leading-tight">
-                      Your Personal <br/>
-                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-teal-400">Crop Assistant</span>
+                      {t('mainHeading')} <br/>
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-teal-400">{t('appTitle')}</span>
                     </h1>
                     <p className="text-xl text-gray-300 mb-12 max-w-2xl mx-auto leading-relaxed">
-                      Identify plant diseases instantly with AI. Take a photo or upload an image to receive detailed health reports and agronomist-grade recommendations.
+                      {t('subHeading')}
                     </p>
 
                     <div className="flex flex-col md:flex-row gap-6 justify-center items-center">
@@ -231,23 +270,23 @@ const App: React.FC = () => {
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
                         </svg>
-                        <span>Take Live Photo</span>
+                        <span>{t('takeLivePhotoButton')}</span>
                       </button>
 
                       <label className="group w-full md:w-auto flex items-center justify-center space-x-3 bg-gray-800 border-2 border-gray-700 text-emerald-400 hover:bg-gray-700 hover:border-gray-600 px-8 py-5 rounded-2xl font-bold text-lg cursor-pointer transition-all shadow-lg shadow-gray-900/20 hover:-translate-y-1 active:scale-95">
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 transition-transform group-hover:-translate-y-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
                         </svg>
-                        <span>Upload Image</span>
+                        <span>{t('uploadImageButton')}</span>
                         <input type="file" className="hidden" accept="image/*" onChange={handleFileUpload} />
                       </label>
                     </div>
 
                     <div className="mt-24 grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
                       {[
-                        { title: "Crop ID", desc: "Recognize hundreds of crop varieties instantly.", icon: "🌱", color: "bg-green-900/30 text-green-300" },
-                        { title: "Pest Detection", desc: "Early warning signs for common infestations.", icon: "🐛", color: "bg-orange-900/30 text-orange-300" },
-                        { title: "Expert Care", desc: "Personalized nutrient and irrigation advice.", icon: "💧", color: "bg-blue-900/30 text-blue-300" }
+                        { title: t('cropIdFeatureTitle'), desc: t('cropIdFeatureDesc'), icon: "🌱", color: "bg-green-900/30 text-green-300" },
+                        { title: t('pestDetectionFeatureTitle'), desc: t('pestDetectionFeatureDesc'), icon: "🐛", color: "bg-orange-900/30 text-orange-300" },
+                        { title: t('expertCareFeatureTitle'), desc: t('expertCareFeatureDesc'), icon: "💧", color: "bg-blue-900/30 text-blue-300" }
                       ].map((feature, i) => (
                         <div key={i} className="group bg-gray-800 p-8 rounded-3xl shadow-sm border border-gray-700 hover:shadow-xl hover:shadow-emerald-900/20 hover:border-emerald-800 transition-all duration-300 hover:-translate-y-1">
                           <div className={`w-14 h-14 ${feature.color} rounded-2xl flex items-center justify-center text-3xl mb-6 transition-transform group-hover:scale-110`}>{feature.icon}</div>
@@ -285,8 +324,8 @@ const App: React.FC = () => {
                         <div className="w-3 h-3 bg-emerald-500 rounded-full animate-ping"></div>
                       </div>
                     </div>
-                    <h2 className="text-3xl font-bold text-white mb-3">Analyzing Samples...</h2>
-                    <p className="text-gray-300 text-lg">Consulting agricultural database & expert pathology models.</p>
+                    <h2 className="text-3xl font-bold text-white mb-3">{t('analyzingSamples')}</h2>
+                    <p className="text-gray-300 text-lg">{t('analyzingSubtext')}</p>
                   </div>
                 );
               case AppState.RESULT:
@@ -299,13 +338,13 @@ const App: React.FC = () => {
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                       </svg>
                     </div>
-                    <h2 className="text-2xl font-bold text-white mb-3">Analysis Failed</h2>
+                    <h2 className="text-2xl font-bold text-white mb-3">{t('analysisFailed')}</h2>
                     <p className="text-gray-400 mb-8 leading-relaxed">{error}</p>
                     <button
                       onClick={reset}
                       className="w-full py-4 bg-gray-700 text-white font-bold rounded-xl hover:bg-gray-600 transition-all shadow-lg hover:shadow-xl active:scale-95"
                     >
-                      Try Again
+                      {t('tryAgainButton')}
                     </button>
                   </div>
                 );
@@ -328,9 +367,9 @@ const App: React.FC = () => {
 
       <footer className="py-8 border-t border-gray-800 bg-gray-900 mt-auto">
         <div className="max-w-7xl mx-auto px-4 text-center text-sm text-gray-500 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p>© 2024 CropMate AI. All rights reserved.</p>
+          <p>{t('allRightsReserved')}</p>
           <p className="flex items-center gap-2">
-            Powered by <span className="font-semibold text-emerald-400">Gemini AI</span> • Built for Modern Agriculture
+            {t('poweredBy')} <span className="font-semibold text-emerald-400">Gemini AI</span> • {t('builtFor')}
           </p>
         </div>
       </footer>

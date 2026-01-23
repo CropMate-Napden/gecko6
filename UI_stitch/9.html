@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Resource Hub - CropMate AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#13eca4",
+                "background-light": "#f6f8f7",
+                "background-dark": "#10221c",
+              },
+              fontFamily: {
+                "display": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .ios-bottom-nav {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-[#111816] min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<div class="sticky top-0 z-30 bg-background-light/80 backdrop-blur-md">
+<div class="flex items-center p-4 pb-2 justify-between">
+<div class="flex size-10 shrink-0 items-center">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 ring-2 ring-primary/20" data-alt="User profile avatar close up" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCZg1SnIyBHH7xE7bPq-wJpQdnAzzRCxY_dalzE_I7f47YGKIHKKwUt6yH7qLPPomkGEKHKXpEpLHIxKCOVM05lX4fBG6EIBEmfDXmStD67mjLTAlzVCpVNuroJy7Y5tGmSqeETRhFSYCZIVq7ZuNU10TJPkmOMryWNXkNxV1im2P_n5XrgAP2rc2hGCjRRX0O0V_wDLiNSkl5rkWJMPRQMp12q7_setrFjC_Mav9OFxvdnDPHJZlP-cNdYfqgo7YAk32cKQMFiM4k-");'></div>
+</div>
+<h2 class="text-[#111816] dark:text-white text-xl font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Resource Hub</h2>
+<div class="flex w-10 items-center justify-end">
+<button class="flex items-center justify-center rounded-full size-10 bg-white dark:bg-zinc-800 shadow-sm text-[#111816] dark:text-white">
+<span class="material-symbols-outlined" data-icon="notifications" data-size="24px">notifications</span>
+</button>
+</div>
+</div>
+<!-- Search Bar -->
+<div class="px-4 py-3">
+<label class="flex flex-col min-w-40 h-11 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full shadow-sm bg-white dark:bg-zinc-800 border border-zinc-100 dark:border-zinc-700">
+<div class="text-[#61897c] flex items-center justify-center pl-4" data-icon="search">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#111816] dark:text-white focus:outline-0 focus:ring-0 border-none bg-transparent placeholder:text-[#61897c] px-4 pl-2 text-base font-normal leading-normal" placeholder="Search crop guides, reports..." value=""/>
+</div>
+</label>
+</div>
+<!-- Category Filter Chips -->
+<div class="flex gap-3 px-4 pb-4 overflow-x-auto hide-scrollbar">
+<div class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary px-5 shadow-sm shadow-primary/30">
+<p class="text-[#111816] text-sm font-semibold leading-normal">All</p>
+</div>
+<div class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-zinc-800 border border-zinc-100 dark:border-zinc-700 px-5">
+<p class="text-[#111816] dark:text-zinc-300 text-sm font-medium leading-normal">Pest Control</p>
+</div>
+<div class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-zinc-800 border border-zinc-100 dark:border-zinc-700 px-5">
+<p class="text-[#111816] dark:text-zinc-300 text-sm font-medium leading-normal">Soil Health</p>
+</div>
+<div class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-zinc-800 border border-zinc-100 dark:border-zinc-700 px-5">
+<p class="text-[#111816] dark:text-zinc-300 text-sm font-medium leading-normal">Trends</p>
+</div>
+</div>
+</div>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto px-4 pb-32">
+<!-- Featured Report Section -->
+<h2 class="text-[#111816] dark:text-white text-[20px] font-bold leading-tight tracking-[-0.015em] py-4">Featured Report</h2>
+<div class="bg-white dark:bg-zinc-900 rounded-xl overflow-hidden shadow-sm border border-zinc-100 dark:border-zinc-800 mb-6">
+<div class="aspect-video w-full bg-center bg-cover" data-alt="Golden wheat field at sunset" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAZCWWlP-8V5vPdCxfWH86muinyW_agri6HD2q4gW8P6Mhb2RlDHLowA6Lf1HFpib0dk3Lwgxbr41nW9roTLHKK4EAExWvy0gbkEQGJQ-Yy3wy33xni_yd64LDuhlc43pgCYSWvLb21cT1i3-qBD2hm5Xcr7yjQYbp2u8c4zmVFX_sb-aiWLa8LHTUk4s-uAeRtBC58gUlxjUzvFh_EVp23IrUKAlFmTIM21zKsv4Ymw7UxNz3WUbQBHM5kb9ZM2Zu5lYPAfEiCmxvr");'></div>
+<div class="p-4">
+<p class="text-primary text-xs font-bold uppercase tracking-wider mb-1">AI INSIGHT • TRENDING</p>
+<h3 class="text-[#111816] dark:text-white text-lg font-bold leading-snug mb-2">Seasonal Crop Outlook 2024: Yield Predictions</h3>
+<p class="text-[#61897c] text-sm font-normal mb-4">Deep learning analysis of soil moisture and satellite imaging suggests a 12% increase in corn yield across the Midwest region.</p>
+<div class="flex items-center justify-between">
+<span class="text-[#61897c] text-xs font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span> 8 min read
+                    </span>
+<button class="bg-primary text-[#111816] text-sm font-bold px-4 py-2 rounded-lg">Read Analysis</button>
+</div>
+</div>
+</div>
+<!-- Latest Resources List -->
+<h2 class="text-[#111816] dark:text-white text-[20px] font-bold leading-tight tracking-[-0.015em] mb-4">Latest Insights</h2>
+<div class="space-y-4">
+<!-- Resource Card 1 -->
+<div class="flex items-center gap-4 bg-white dark:bg-zinc-900 p-3 rounded-xl shadow-sm border border-zinc-100 dark:border-zinc-800">
+<div class="size-20 shrink-0 bg-center bg-cover rounded-lg" data-alt="Microscopic soil nutrient view" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBb9jstbHQwH1vjiVoXYKkrGmQJI3VAiHnc2LFtZ79yh-jg2nPsSOMQ3sJwIj8kQpNuIP_NE0OYp9QJxINODCgBH98kwV_924YjINAGL1PK_a98CViAExUS1vkchci2JmYaOlhZJoj5ST1hQpeJDVeHOm-VItcltVW8v-1Rxmq8Fvie6n2u_5zsBRpGs0e8yytUMOqV9nSJASvqDrzvoSf6qWrg9T9kgqfAb1nS2XjNLrd2hmfFc8t0_TUfpMztHKuMD-2W-NBXEa7Y");'></div>
+<div class="flex-1">
+<p class="text-primary text-[10px] font-bold uppercase mb-0.5">SOIL HEALTH</p>
+<h4 class="text-[#111816] dark:text-white text-sm font-bold leading-tight mb-1">Optimizing Nitrogen Levels for Late Bloom</h4>
+<p class="text-[#61897c] text-xs line-clamp-1 mb-2">Techniques for balancing nutrients...</p>
+<span class="text-[#61897c] text-[10px] font-medium">4 min read</span>
+</div>
+</div>
+<!-- Resource Card 2 -->
+<div class="flex items-center gap-4 bg-white dark:bg-zinc-900 p-3 rounded-xl shadow-sm border border-zinc-100 dark:border-zinc-800">
+<div class="size-20 shrink-0 bg-center bg-cover rounded-lg" data-alt="Infestation on a plant leaf" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC07boA4H8R_ojlGqBDxuJlqftLtW7b7GVvJw4CmTLe61Jd-8bKQEMqnAJiJrkgLnNqRbzjfyj2R1mUzkH7vvxCkgrPRi_tQHdJDqNCSZrVtQb2kBhtftNHZND6Wg-XUaDDWJchPDLbcnYBZwVehVzUqYozhSHZ0aObR3fUVAL9n1phdaJa4KzBmsetRinNMtYG0Zf340-aiUVxtLEKmhTZXaL5-WK1FcZVzL94SKZS-mw87QRIxi50ScYOJMKHzVMet6Ldi-uNKLcQ");'></div>
+<div class="flex-1">
+<p class="text-primary text-[10px] font-bold uppercase mb-0.5">PEST CONTROL</p>
+<h4 class="text-[#111816] dark:text-white text-sm font-bold leading-tight mb-1">Early Warning: Northern Corn Leaf Blight</h4>
+<p class="text-[#61897c] text-xs line-clamp-1 mb-2">Preventing widespread infection in wet conditions.</p>
+<span class="text-[#61897c] text-[10px] font-medium">6 min read</span>
+</div>
+</div>
+<!-- Resource Card 3 -->
+<div class="flex items-center gap-4 bg-white dark:bg-zinc-900 p-3 rounded-xl shadow-sm border border-zinc-100 dark:border-zinc-800">
+<div class="size-20 shrink-0 bg-center bg-cover rounded-lg" data-alt="Modern circular irrigation system" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBB9OJ_akV4mZrNC8foLR75VDDNQWOjRUrIkUKL20TtiF24IIhr9pMr_iOWoOTXSOBzygII49tNYmrND-fD4rlOlgu_FPq5eFZ3fpOLYV_LyXY_p9EyzAwX_R4oydkDvf3svvpSPaeZ64G6MQ-1CF3md6S3xmqdzk7jwSgZrm7bQ76MqRvJTvoSCidQF8ogCnMyDbqIvVxwY4Y59UNzSB4KalElCg5xsmdc31ZXKg9JGZWFKoFLr7S5e-p4KX56j-35XEflUNTH9czC");'></div>
+<div class="flex-1">
+<p class="text-primary text-[10px] font-bold uppercase mb-0.5">IRRIGATION</p>
+<h4 class="text-[#111816] dark:text-white text-sm font-bold leading-tight mb-1">Sustainable Smart Irrigation Systems</h4>
+<p class="text-[#61897c] text-xs line-clamp-1 mb-2">Automated water management tips.</p>
+<span class="text-[#61897c] text-[10px] font-medium">5 min read</span>
+</div>
+</div>
+<!-- Resource Card 4 -->
+<div class="flex items-center gap-4 bg-white dark:bg-zinc-900 p-3 rounded-xl shadow-sm border border-zinc-100 dark:border-zinc-800">
+<div class="size-20 shrink-0 bg-center bg-cover rounded-lg" data-alt="Digital tablet showing global markets" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC_k_unyrUraxSR4FeKL0-EK7RxgrFzBM_Oxa8hg8VH047lj1jwPlzkwVmLadFRE0Q67-AXv_Uw2uFOKN8hKfx6a1znYAX7fLUzdgh1SkXFNnQGAdRD3YE6QkYdCl2FgsvhI8zqhCILqohtEc7IBPm-HDJL9XNHSEi1kyfF6NdIU1LjL3i4OKcfVLJWIB1H82gNBh7otwmKhSWt-3bH93wbRQOLJ2bnCQDEQ-gYQHgJ8ulmYu3uPNDX4qBsfmpXHvIdUmR2QqmO7B1z");'></div>
+<div class="flex-1">
+<p class="text-primary text-[10px] font-bold uppercase mb-0.5">MARKET TRENDS</p>
+<h4 class="text-[#111816] dark:text-white text-sm font-bold leading-tight mb-1">Global Soybean Demand Projections</h4>
+<p class="text-[#61897c] text-xs line-clamp-1 mb-2">How trade policies are shifting supply.</p>
+<span class="text-[#61897c] text-[10px] font-medium">7 min read</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-lg border-t border-zinc-100 dark:border-zinc-800 ios-bottom-nav z-40">
+<div class="flex items-center justify-around h-16 relative px-2">
+<!-- Nav Items -->
+<button class="flex flex-col items-center justify-center gap-1 flex-1 text-zinc-400">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 flex-1 text-primary">
+<span class="material-symbols-outlined fill-1">auto_awesome_motion</span>
+<span class="text-[10px] font-bold">Resources</span>
+</button>
+<!-- Elevated FAB Placeholder -->
+<div class="flex-1 flex justify-center -mt-8">
+<button class="bg-primary size-14 rounded-full flex items-center justify-center shadow-lg shadow-primary/40 border-4 border-background-light dark:border-background-dark">
+<span class="material-symbols-outlined text-[#111816] text-3xl">photo_camera</span>
+</button>
+</div>
+<button class="flex flex-col items-center justify-center gap-1 flex-1 text-zinc-400">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[10px] font-medium">Reports</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 flex-1 text-zinc-400">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</button>
+</div>
+<!-- iOS Home Indicator Space -->
+<div class="h-5"></div>
+</nav>
+</body></html>

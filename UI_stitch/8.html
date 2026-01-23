@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Resource Hub - CropMate AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#10b77f",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#000000",
+                        "slate-teal": "#2d4a46",
+                        "card-dark": "#111111",
+                        "secondary-text": "#E5E7EB"
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            min-height: max(884px, 100dvh);
+            background-color: #000000;
+        }
+        .ios-tab-shadow {
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.5);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark font-display text-white antialiased">
+<div class="relative flex h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto border-x border-white/5 shadow-2xl bg-background-dark">
+<header class="sticky top-0 z-50 flex items-center bg-black/80 backdrop-blur-xl p-4 pb-4 justify-between border-b border-white/10">
+<div class="text-primary flex size-10 items-center justify-center rounded-full bg-white/5 cursor-pointer active:bg-white/10">
+<span class="material-symbols-outlined">arrow_back_ios_new</span>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-10">Resource Hub</h2>
+</header>
+<main class="flex-1 overflow-y-auto pb-32">
+<div class="px-4 pt-6">
+<div class="flex items-center gap-2 bg-card-dark border border-white/10 rounded-xl px-4 py-3">
+<span class="material-symbols-outlined text-secondary-text/50">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-base w-full placeholder:text-secondary-text/40 text-white" placeholder="Search agricultural resources..." type="text"/>
+</div>
+</div>
+<div class="pt-8">
+<h3 class="text-primary text-[11px] font-bold leading-tight tracking-[0.15em] px-5 uppercase">Trusted Sources</h3>
+</div>
+<div class="px-4 py-3 space-y-4">
+<div class="flex items-center justify-between gap-4 rounded-2xl bg-card-dark p-5 border border-white/5 active:bg-white/5 transition-colors">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+<span class="material-symbols-outlined" style="font-size: 28px;">public</span>
+</div>
+<div class="flex flex-col gap-1 flex-1">
+<p class="text-white text-base font-semibold leading-tight">FAO Plant Health</p>
+<p class="text-secondary-text text-xs font-normal leading-normal opacity-80">Global standards and health news.</p>
+</div>
+<span class="material-symbols-outlined text-white/30 text-xl">open_in_new</span>
+</div>
+<div class="flex items-center justify-between gap-4 rounded-2xl bg-card-dark p-5 border border-white/5 active:bg-white/5 transition-colors">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+<span class="material-symbols-outlined" style="font-size: 28px;">potted_plant</span>
+</div>
+<div class="flex flex-col gap-1 flex-1">
+<p class="text-white text-base font-semibold leading-tight">PlantVillage</p>
+<p class="text-secondary-text text-xs font-normal leading-normal opacity-80">Open-access database for knowledge.</p>
+</div>
+<span class="material-symbols-outlined text-white/30 text-xl">open_in_new</span>
+</div>
+<div class="flex items-center justify-between gap-4 rounded-2xl bg-card-dark p-5 border border-white/5 active:bg-white/5 transition-colors">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+<span class="material-symbols-outlined" style="font-size: 28px;">shield_with_heart</span>
+</div>
+<div class="flex flex-col gap-1 flex-1">
+<p class="text-white text-base font-semibold leading-tight">CABI BioProtection</p>
+<p class="text-secondary-text text-xs font-normal leading-normal opacity-80">Natural pest management guides.</p>
+</div>
+<span class="material-symbols-outlined text-white/30 text-xl">open_in_new</span>
+</div>
+<div class="flex items-center justify-between gap-4 rounded-2xl bg-card-dark p-5 border border-white/5 active:bg-white/5 transition-colors">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+<span class="material-symbols-outlined" style="font-size: 28px;">menu_book</span>
+</div>
+<div class="flex flex-col gap-1 flex-1">
+<p class="text-white text-base font-semibold leading-tight">Agronomy Manuals</p>
+<p class="text-secondary-text text-xs font-normal leading-normal opacity-80">Best practices for sustainable farming.</p>
+</div>
+<span class="material-symbols-outlined text-white/30 text-xl">open_in_new</span>
+</div>
+</div>
+<div class="mt-8 px-4">
+<div class="rounded-3xl bg-slate-teal/10 border border-slate-teal/30 p-8 flex flex-col items-center text-center">
+<div class="bg-primary/20 p-4 rounded-full mb-4">
+<span class="material-symbols-outlined text-primary text-3xl">diversity_3</span>
+</div>
+<h3 class="text-white text-xl font-bold mb-2">Farmer Support Networks</h3>
+<p class="text-secondary-text text-sm mb-8 leading-relaxed">Connect with certified local agronomists and regional extension services for personalized advice.</p>
+<button class="w-full bg-primary hover:bg-primary/90 text-black font-bold py-4 px-6 rounded-2xl flex items-center justify-center gap-3 transition-transform active:scale-95 shadow-lg shadow-primary/10">
+<span class="material-symbols-outlined text-xl">map</span>
+                        Find Local Extension
+                    </button>
+</div>
+</div>
+<div class="h-12"></div>
+</main>
+<div class="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-[60]">
+<div class="absolute -top-7 left-1/2 -translate-x-1/2 z-10">
+<button class="bg-primary size-14 rounded-full flex items-center justify-center text-black shadow-xl shadow-primary/20 border-4 border-black active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1, 'wght' 600;">add_a_photo</span>
+</button>
+</div>
+<nav class="bg-black/90 backdrop-blur-xl border-t border-white/10 px-6 py-4 ios-tab-shadow flex justify-between items-center relative">
+<div class="flex flex-col items-center gap-1 text-white/40 active:text-white transition-colors">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span class="text-[10px] font-bold">Home</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-white/40 pr-8 active:text-white transition-colors">
+<span class="material-symbols-outlined text-[24px]">analytics</span>
+<span class="text-[10px] font-bold">Insights</span>
+</div>
+<div class="w-10"></div>
+<div class="flex flex-col items-center gap-1 text-primary pl-8">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+<span class="text-[10px] font-bold">Resources</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-white/40 active:text-white transition-colors">
+<span class="material-symbols-outlined text-[24px]">account_circle</span>
+<span class="text-[10px] font-bold">Account</span>
+</div>
+</nav>
+<div class="bg-black h-6"></div>
+</div>
+</div>
+
+</body></html>

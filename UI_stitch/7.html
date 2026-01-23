@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Diagnostic History - CropMate AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#10b77f",
+              "background-light": "#f6f8f7",
+              "background-dark": "#10221c",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-[#111816] min-h-screen flex flex-col">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-30 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-4 pt-6 pb-2">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#111816] dark:text-white cursor-pointer">arrow_back_ios</span>
+<h1 class="text-xl font-bold tracking-tight text-[#111816] dark:text-white">Diagnostic History</h1>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#111816] dark:text-white cursor-pointer">tune</span>
+</div>
+</div>
+<p class="text-sm text-[#61897c] px-1 pb-2">42 Total Diagnoses</p>
+</header>
+<main class="flex-1 pb-32">
+<!-- Search Bar -->
+<div class="px-4 py-2">
+<label class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full bg-white dark:bg-[#1a2e28] shadow-sm border border-black/5">
+<div class="text-primary flex items-center justify-center pl-4">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#111816] dark:text-white focus:outline-0 focus:ring-0 border-none bg-transparent placeholder:text-[#61897c] px-4 pl-2 text-base font-normal" placeholder="Search plant or date" value=""/>
+</div>
+</label>
+</div>
+<!-- Filter Chips -->
+<div class="flex gap-3 px-4 py-3 overflow-x-auto no-scrollbar">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary px-5 shadow-sm shadow-primary/20">
+<p class="text-white text-sm font-semibold">All</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-[#1a2e28] border border-black/5 px-4 shadow-sm">
+<p class="text-[#111816] dark:text-white text-sm font-medium">Tomato</p>
+<span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-[#1a2e28] border border-black/5 px-4 shadow-sm">
+<p class="text-[#111816] dark:text-white text-sm font-medium">Healthy</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-[#1a2e28] border border-black/5 px-4 shadow-sm">
+<p class="text-[#111816] dark:text-white text-sm font-medium">Infected</p>
+</button>
+</div>
+<!-- Image Grid -->
+<div class="grid grid-cols-2 gap-4 p-4">
+<!-- Card 1 -->
+<div class="flex flex-col gap-2 p-2 bg-white dark:bg-[#1a2e28] rounded-xl shadow-sm border border-black/5">
+<div class="relative w-full aspect-square rounded-lg bg-center bg-no-repeat bg-cover overflow-hidden" data-alt="Closeup of corn leaf with yellow spots" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAku7mLZUegg_gk3KLZni2ZyFMKXg4FTGQ0WfHJ0Mrpkycl2GG7Jb8jWXvE2_jXmDuGRbnhaIAb5VAXVi90F4lFPF-ceY7X_ms5CgpOOf9bp6zKRhlE9FjWaOJDC37DaMCGksiHqO7Ma_yMqjhDN9INIiZijl7FpAFjd5avTXS7hg99O_shs1-5WlaazM52QpeBrROhRSV6Y8KG-o9vhETds8JLDznFHmSuWDYwGFWDB5_1oahKuyTTEwGHAA18MJyaK2cOE7VbPc3t");'>
+<div class="absolute top-2 right-2 bg-orange-100 text-orange-700 text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">Warning</div>
+</div>
+<div class="px-1 py-1">
+<p class="text-[#111816] dark:text-white text-sm font-bold truncate">Yellow Leaf Spot</p>
+<p class="text-[#61897c] text-[11px] font-medium">Corn • 2 hours ago</p>
+<div class="mt-2 flex items-center gap-1 text-red-500">
+<span class="material-symbols-outlined text-xs">priority_high</span>
+<span class="text-[10px] font-bold">Action Required</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="flex flex-col gap-2 p-2 bg-white dark:bg-[#1a2e28] rounded-xl shadow-sm border border-black/5">
+<div class="relative w-full aspect-square rounded-lg bg-center bg-no-repeat bg-cover overflow-hidden" data-alt="Healthy green tomato plant leaves" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD8LUArwspz_VSvGuyRGPDKewtt40m8f5VWfysWhK-TsOqb3MEv26w-3bAuIan-KLAS0ogD_e7LckVDAKhoIorBYv-kzZXknPiTsQ2smW1Fjo9QRzhWz_x4jPTBsHXr4D4zqjERsdxICXKR5ysFlHwIs9g2sL2_3b2dRGhAc4Fiz-GgBpPWwmQ81kluNUBI6cB7ryJ4CZ7x2lRdPMIzOVY89toRq1j5Y0bmkFZ28NobKEDFJRMPSPJ1ATa8mxtaraDxIuWSp-LIeWqs");'>
+<div class="absolute top-2 right-2 bg-primary/20 text-primary text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">Safe</div>
+</div>
+<div class="px-1 py-1">
+<p class="text-[#111816] dark:text-white text-sm font-bold truncate">Healthy Crop</p>
+<p class="text-[#61897c] text-[11px] font-medium">Tomato • Oct 24</p>
+<div class="mt-2 flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-xs">check_circle</span>
+<span class="text-[10px] font-bold">Healthy</span>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="flex flex-col gap-2 p-2 bg-white dark:bg-[#1a2e28] rounded-xl shadow-sm border border-black/5">
+<div class="relative w-full aspect-square rounded-lg bg-center bg-no-repeat bg-cover overflow-hidden" data-alt="Potato leaves with dark lesions" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDcRsgBSuzj5R7tKU9Pw5vP-hg-L3Wexg4wLfNUGnbfMqTkCYAJGMeIim_1PFEv04PEk9LkXGyHAyr5zB1EJghmHeUhOdcNgrjI2ZgCif7dexXRz82V-TRGzDYIOO5jEmoaQkhS-wlRMfwryDSCOZR8tzUPRRBm0u-6mrIMy-X59L60eHn0qVFS8RaP0kaQOh8oUr8is55lf8b8L0tkBrpvPEhvFUcayycnii5UQBVgpHUE52U0IpTtZyFo0dcdaYSlkmnuAjA32fKl");'>
+<div class="absolute top-2 right-2 bg-blue-100 text-blue-700 text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">Analysis</div>
+</div>
+<div class="px-1 py-1">
+<p class="text-[#111816] dark:text-white text-sm font-bold truncate">Late Blight</p>
+<p class="text-[#61897c] text-[11px] font-medium">Potato • Oct 23</p>
+<div class="mt-2 flex items-center gap-1 text-blue-500">
+<span class="material-symbols-outlined text-xs">sync</span>
+<span class="text-[10px] font-bold">Processing...</span>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="flex flex-col gap-2 p-2 bg-white dark:bg-[#1a2e28] rounded-xl shadow-sm border border-black/5">
+<div class="relative w-full aspect-square rounded-lg bg-center bg-no-repeat bg-cover overflow-hidden" data-alt="Wheat ears with fungal rust" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAjzmgMszAYMTAsTOLUVi5wtk_sUqEBf4zD5P3jxbMHzuTpLhoiDg_fi3cgNQJ1b5Spb8PGQq9QHHwpxtbfccNz9cWYCcT0VhCjSU8g8LKPpl6uNrdyxb0Y0ADEVANOgDgG_FPweff6FHA7_Ja38RiMH2mXhsbk9M1dvyHZAhF_pLUDFA8KipL_epQXcLMyucW3fJkwBMvCM9EkKPjPoJ8pgmLm-U8oUg4pmQpoPvqropMeRGbKTB11HW2U89GNhX1AWaGWwyL6vWAY");'>
+<div class="absolute top-2 right-2 bg-red-100 text-red-700 text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">Critical</div>
+</div>
+<div class="px-1 py-1">
+<p class="text-[#111816] dark:text-white text-sm font-bold truncate">Rust Fungus</p>
+<p class="text-[#61897c] text-[11px] font-medium">Wheat • Oct 22</p>
+<div class="mt-2 flex items-center gap-1 text-red-600">
+<span class="material-symbols-outlined text-xs">warning</span>
+<span class="text-[10px] font-bold">Infected</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation & FAB -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white dark:bg-[#10221c] border-t border-black/5 dark:border-white/5 px-6 pt-3 pb-8 flex justify-between items-center z-50">
+<div class="flex flex-col items-center gap-1 text-[#61897c]">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">history</span>
+<span class="text-[10px] font-bold">History</span>
+</div>
+<!-- Elevated FAB -->
+<div class="relative -top-8">
+<button class="flex items-center justify-center rounded-full w-16 h-16 bg-primary text-white shadow-xl shadow-primary/40 border-4 border-background-light dark:border-background-dark">
+<span class="material-symbols-outlined !text-3xl">photo_camera</span>
+</button>
+</div>
+<div class="flex flex-col items-center gap-1 text-[#61897c]">
+<span class="material-symbols-outlined">wb_sunny</span>
+<span class="text-[10px] font-medium">Weather</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-[#61897c]">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</div>
+</nav>
+<!-- Safe area spacing -->
+<div class="h-20"></div>
+</body></html>

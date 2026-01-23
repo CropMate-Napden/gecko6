@@ -55,17 +55,17 @@ const CameraView: React.FC<CameraViewProps> = ({ onCapture, onCancel }) => {
 
   return (
     <div className="fixed inset-0 z-[60] bg-black flex flex-col">
-      <div className="flex justify-between items-center p-4 text-white">
-        <button onClick={onCancel} className="p-2 bg-white/10 rounded-full">
+      <div className="flex justify-between items-center p-4 text-white bg-black/50 backdrop-blur-sm absolute top-0 left-0 right-0 z-10">
+        <button onClick={onCancel} className="p-2 bg-white/10 rounded-full hover:bg-white/20 transition-colors">
           <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
-        <span className="font-medium">Analyze Crop</span>
+        <span className="font-medium text-lg">Analyze Crop</span>
         <div className="w-10"></div>
       </div>
       
-      <div className="flex-1 relative flex items-center justify-center">
+      <div className="flex-1 relative flex items-center justify-center overflow-hidden">
         <video 
           ref={videoRef} 
           autoPlay 
@@ -75,15 +75,20 @@ const CameraView: React.FC<CameraViewProps> = ({ onCapture, onCancel }) => {
         <canvas ref={canvasRef} className="hidden" />
         
         {/* Viewfinder Overlay */}
-        <div className="absolute inset-0 border-[40px] border-black/40 pointer-events-none">
-          <div className="w-full h-full border-2 border-white/50 rounded-lg"></div>
+        <div className="absolute inset-0 border-[30px] sm:border-[50px] border-black/40 pointer-events-none">
+          <div className="w-full h-full border-2 border-white/50 rounded-lg relative">
+            <div className="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-emerald-500 -mt-1 -ml-1"></div>
+            <div className="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-emerald-500 -mt-1 -mr-1"></div>
+            <div className="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-emerald-500 -mb-1 -ml-1"></div>
+            <div className="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-emerald-500 -mb-1 -mr-1"></div>
+          </div>
         </div>
       </div>
 
-      <div className="p-8 flex justify-center items-center bg-black">
+      <div className="p-6 sm:p-8 flex justify-center items-center bg-black pb-10 sm:pb-8">
         <button 
           onClick={takePhoto}
-          className="w-20 h-20 bg-white rounded-full p-1 border-4 border-gray-400 hover:scale-105 active:scale-95 transition-transform"
+          className="w-16 h-16 sm:w-20 sm:h-20 bg-white rounded-full p-1 border-4 border-gray-400 hover:scale-105 active:scale-95 transition-transform shadow-lg shadow-white/20"
         >
           <div className="w-full h-full bg-white rounded-full border-2 border-black/20"></div>
         </button>

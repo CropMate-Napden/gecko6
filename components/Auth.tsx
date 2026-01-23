@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../services/supabaseService';
 
@@ -52,21 +53,21 @@ const Auth: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-900 p-4 from-gray-900 to-gray-800">
-      <div className="max-w-md w-full bg-gray-800/50 backdrop-blur-lg p-8 rounded-3xl shadow-2xl shadow-emerald-900/10 border border-gray-700/50 animate-fade-in">
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-emerald-500 to-teal-400 rounded-2xl mb-4 text-white shadow-lg shadow-emerald-800/20">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <div className="min-h-screen flex items-center justify-center bg-gray-900 p-4 sm:p-6 from-gray-900 to-gray-800">
+      <div className="max-w-md w-full bg-gray-800/50 backdrop-blur-lg p-6 sm:p-8 rounded-3xl shadow-2xl shadow-emerald-900/10 border border-gray-700/50 animate-fade-in">
+        <div className="text-center mb-6 sm:mb-8">
+          <div className="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br from-emerald-500 to-teal-400 rounded-2xl mb-4 text-white shadow-lg shadow-emerald-800/20">
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-7 w-7 sm:h-8 sm:w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
             </svg>
           </div>
-          <h2 className="text-3xl font-bold text-white tracking-tight">{isLogin ? 'Welcome Back' : 'Create Account'}</h2>
-          <p className="text-gray-400 mt-2">
+          <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">{isLogin ? 'Welcome Back' : 'Create Account'}</h2>
+          <p className="text-sm sm:text-base text-gray-400 mt-2">
             {isLogin ? 'Enter your credentials to access your crop data.' : 'Join CropMate AI to start diagnosing your crops.'}
           </p>
         </div>
 
-        <form onSubmit={handleAuth} className="space-y-5">
+        <form onSubmit={handleAuth} className="space-y-4 sm:space-y-5">
           <div className="relative">
             <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-1">Email Address</label>
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none pt-8">
@@ -81,7 +82,7 @@ const Auth: React.FC = () => {
               onChange={(e) => setEmail(e.target.value)}
               disabled={loading || signupComplete}
               required
-              className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-600/50 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-900/50 outline-none transition-all bg-gray-700/50 text-white placeholder-gray-400 shadow-inner shadow-black/20"
+              className="w-full pl-10 pr-4 py-2.5 sm:py-3 rounded-xl border border-gray-600/50 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-900/50 outline-none transition-all bg-gray-700/50 text-white placeholder-gray-400 shadow-inner shadow-black/20 text-sm sm:text-base"
               placeholder="you@example.com"
             />
           </div>
@@ -102,7 +103,7 @@ const Auth: React.FC = () => {
                 disabled={loading || signupComplete}
                 required
                 minLength={3}
-                className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-600/50 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-900/50 outline-none transition-all bg-gray-700/50 text-white placeholder-gray-400 shadow-inner shadow-black/20 disabled:opacity-50"
+                className="w-full pl-10 pr-4 py-2.5 sm:py-3 rounded-xl border border-gray-600/50 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-900/50 outline-none transition-all bg-gray-700/50 text-white placeholder-gray-400 shadow-inner shadow-black/20 disabled:opacity-50 text-sm sm:text-base"
                 placeholder="FarmerJohn"
               />
             </div>
@@ -122,7 +123,7 @@ const Auth: React.FC = () => {
               onChange={(e) => setPassword(e.target.value)}
               disabled={loading || signupComplete}
               required
-              className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-600/50 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-900/50 outline-none transition-all bg-gray-700/50 text-white placeholder-gray-400 shadow-inner shadow-black/20 disabled:opacity-50"
+              className="w-full pl-10 pr-4 py-2.5 sm:py-3 rounded-xl border border-gray-600/50 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-900/50 outline-none transition-all bg-gray-700/50 text-white placeholder-gray-400 shadow-inner shadow-black/20 disabled:opacity-50 text-sm sm:text-base"
               placeholder="••••••••"
             />
           </div>
@@ -130,7 +131,7 @@ const Auth: React.FC = () => {
           <button
             type="submit"
             disabled={loading || signupComplete}
-            className="w-full py-3.5 bg-gradient-to-br from-emerald-500 to-teal-400 text-white font-bold rounded-xl hover:from-emerald-600 hover:to-teal-500 transition-all duration-300 shadow-lg shadow-emerald-800/20 hover:shadow-2xl hover:shadow-emerald-800/30 hover:-translate-y-1 active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed mt-2"
+            className="w-full py-3 sm:py-3.5 bg-gradient-to-br from-emerald-500 to-teal-400 text-white font-bold rounded-xl hover:from-emerald-600 hover:to-teal-500 transition-all duration-300 shadow-lg shadow-emerald-800/20 hover:shadow-2xl hover:shadow-emerald-800/30 hover:-translate-y-1 active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed mt-2 text-sm sm:text-base"
           >
             {loading ? (
               <span className="flex items-center justify-center gap-2">
@@ -157,7 +158,7 @@ const Auth: React.FC = () => {
         )}
 
         {!signupComplete && (
-          <div className="mt-8 text-center">
+          <div className="mt-6 sm:mt-8 text-center">
             <p className="text-gray-500 text-sm">
               {isLogin ? "Don't have an account?" : 'Already have an account?'}{' '}
               <button

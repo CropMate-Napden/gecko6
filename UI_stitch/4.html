@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CropMate AI Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#10b77f",
+                        "background-dark": "#000000",
+                        "secondary-text": "#E5E7EB",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "1.25rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        body {
+            min-height: 100dvh;
+            background-color: #000000;
+        }
+        .bottom-nav-blur {
+            backdrop-filter: blur(20px) saturate(180%);
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark font-display text-white selection:bg-primary/30">
+<header class="sticky top-0 z-50 bg-black/80 backdrop-blur-md px-4 py-4 flex items-center justify-between border-b border-white/10">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-center bg-cover border-2 border-primary" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAzdDhzzo-ICDze7Ho-tidzjU5d-Q5ejPnKd0-xs0v1gLs1rYhcg1tv0UctPT1xpX2iyL88cC2Ytsnq0dOu1r8nUwRkaGVGUT12zLe_Q70Ii-RzZiiMhGGGOG9i4ozdEjNEjjmrBlNzzwssgtFOKb8sWh95xL7QHIXdXoVr7FszLeyTwoIx4lmXvXNFPvYnxupVXF3t2-nuMYS_bnMdZwAyMHHoFaQdFXDJz0JcCtsC871Sh4WdATbYdfRSlKLw852tnzu3Ui0yspcV");'>
+</div>
+<div>
+<p class="text-[10px] text-primary font-bold uppercase tracking-[0.1em]">Dashboard</p>
+<h2 class="text-lg font-bold leading-tight">Welcome Back, Marcus</h2>
+</div>
+</div>
+<div class="relative">
+<button class="p-2 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<span class="absolute top-2 right-2 flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+</div>
+</header>
+<main class="pb-32">
+<div class="flex overflow-x-auto no-scrollbar gap-4 p-4">
+<div class="flex min-w-[150px] flex-col gap-2 rounded-2xl p-5 bg-white/5 border border-white/10">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-primary">qr_code_scanner</span>
+<span class="text-primary text-xs font-bold">+12%</span>
+</div>
+<p class="text-secondary-text text-sm font-medium">Total Scans</p>
+<p class="text-2xl font-bold tracking-tight">1,248</p>
+</div>
+<div class="flex min-w-[150px] flex-col gap-2 rounded-2xl p-5 bg-white/5 border border-white/10">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-primary">eco</span>
+<span class="text-primary text-xs font-bold">+5%</span>
+</div>
+<p class="text-secondary-text text-sm font-medium">Healthy Crops</p>
+<p class="text-2xl font-bold tracking-tight">92%</p>
+</div>
+<div class="flex min-w-[150px] flex-col gap-2 rounded-2xl p-5 bg-white/5 border border-white/10">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-orange-400">warning</span>
+<span class="text-orange-400 text-xs font-bold">-2%</span>
+</div>
+<p class="text-secondary-text text-sm font-medium">Risk Level</p>
+<p class="text-2xl font-bold tracking-tight text-orange-400">Moderate</p>
+</div>
+</div>
+<div class="px-4 py-2">
+<div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-600 to-emerald-950 p-6 text-white shadow-xl">
+<div class="relative z-10">
+<h3 class="text-xl font-bold mb-2">AI Diagnostics</h3>
+<p class="text-white/90 text-sm mb-6 max-w-[240px]">Point your camera at any plant to identify diseases instantly.</p>
+<div class="flex flex-col gap-3">
+<button class="flex items-center justify-center gap-2 bg-white text-emerald-900 px-6 py-3.5 rounded-2xl font-bold active:scale-[0.98] transition-all shadow-lg">
+<span class="material-symbols-outlined">camera</span>
+<span>Take Live Photo</span>
+</button>
+<button class="flex items-center justify-center gap-2 bg-black/20 backdrop-blur-sm border border-white/20 text-white px-6 py-3.5 rounded-2xl font-bold active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined">image</span>
+<span>Upload Image</span>
+</button>
+</div>
+</div>
+<div class="absolute -right-8 -top-8 size-40 bg-primary/20 rounded-full blur-3xl"></div>
+</div>
+</div>
+<div class="flex items-center justify-between px-4 pt-8 pb-4">
+<h2 class="text-lg font-bold tracking-tight">Recent Activity</h2>
+<button class="text-primary text-sm font-bold">View All</button>
+</div>
+<div class="px-4 space-y-4">
+<div class="flex items-center gap-4 p-4 bg-white/5 rounded-2xl border border-white/10">
+<div class="size-16 rounded-xl bg-center bg-cover shrink-0 border border-white/5" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAv--KfbhsAWsfGisukpNUXfO2tVXog7RwhMC1NN4_2QQrAmmmkTQBPXdfazTSMBIG2iaylUvV2Zdf9uMl7SgRmhFj8pl-nAJP2ZYWGKOKpZ8DGyZBFUnL9cg3nUaR_toQMVBxAj62eGv2C1WrEiNr-Zwgx_0ehDaNCWD0JI8vtqv9LshwGsmkvL6rBj_10_Y7T2Lx4HXysmA9h__EM6UeNaZBW9BN-ghD_xIUYWDeu4jKULRlZmRNUeAzpG09-ArZlyoKZFQYcSp3C");'>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-1">
+<p class="font-bold truncate">Tomato - Solanum</p>
+<span class="text-[10px] font-black px-2 py-1 rounded-lg bg-primary/20 text-primary border border-primary/20 uppercase tracking-wider">Healthy</span>
+</div>
+<p class="text-sm text-secondary-text truncate">No diseases detected</p>
+<p class="text-xs text-white/40 mt-1.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+                        Just now
+                    </p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-4 bg-white/5 rounded-2xl border border-white/10">
+<div class="size-16 rounded-xl bg-center bg-cover shrink-0 border border-white/5" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDkZpaOym8W7TeWtMnprP-0sky21nnG3cvugYhbA5SvJdQRT6ack6J12X5YXIKyburXqs4HZ1Ixy25A2-mi-YTFJhwUybEbW6LWFThCtzLAiBfN6D9_a_sVnbCzEXVThniBnYylNMi-B2EPSx-d8KwcHC-CWHPGWlNn2y1hJ9kcT26bQ_lhk6TKUtN7v692RTdBxGqmncBxHKqSRM1zcgfPZmpJ8iMx4oPWINNznG2ELDoVvZwyX1ysP6sm12o-EimVKJFTsQJtV9Hu");'>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-1">
+<p class="font-bold truncate">Corn - Zea Mays</p>
+<span class="text-[10px] font-black px-2 py-1 rounded-lg bg-red-500/20 text-red-400 border border-red-500/20 uppercase tracking-wider">Infected</span>
+</div>
+<p class="text-sm text-secondary-text truncate">Gray Leaf Spot detected</p>
+<p class="text-xs text-white/40 mt-1.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+                        2 hours ago
+                    </p>
+</div>
+</div>
+</div>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 bottom-nav-blur border-t border-white/10 px-4 pt-3 pb-8 flex justify-between items-end z-40">
+<button class="flex flex-col items-center gap-1.5 w-14 text-primary">
+<span class="material-symbols-outlined text-[26px]">home</span>
+<span class="text-[10px] font-bold">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1.5 w-14 text-secondary-text/60 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[26px]">potted_plant</span>
+<span class="text-[10px] font-bold">Fields</span>
+</button>
+<div class="relative -top-8">
+<button class="size-16 flex items-center justify-center bg-primary text-black rounded-full shadow-[0_8px_30px_rgb(16,183,127,0.4)] active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[32px] font-bold">add_a_photo</span>
+</button>
+<p class="absolute -bottom-8 left-1/2 -translate-x-1/2 text-[10px] font-bold text-primary whitespace-nowrap">New Scan</p>
+</div>
+<button class="flex flex-col items-center gap-1.5 w-14 text-secondary-text/60 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[26px]">groups</span>
+<span class="text-[10px] font-bold">Community</span>
+</button>
+<button class="flex flex-col items-center gap-1.5 w-14 text-secondary-text/60 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[26px]">person</span>
+<span class="text-[10px] font-bold">Account</span>
+</button>
+</nav>
+
+</body></html>

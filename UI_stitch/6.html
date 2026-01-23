@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Diagnostic History - CropMate AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#10b77f",
+                        "background-oled": "#000000",
+                        "card-oled": "#0A0A0A",
+                        "secondary-text": "#E5E7EB",
+                        "danger": "#ef4444",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .fab-glow {
+            box-shadow: 0 0 20px rgba(16, 183, 127, 0.4);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-oled min-h-screen text-white font-display">
+<header class="sticky top-0 z-50 bg-background-oled/90 backdrop-blur-xl border-b border-white/10">
+<div class="flex items-center p-4 pb-2 justify-between max-w-md mx-auto">
+<div class="flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-white/10 transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-2xl">arrow_back_ios_new</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-tight flex-1 text-center">Diagnostic History</h2>
+<div class="flex size-10 items-center justify-end">
+<button class="flex cursor-pointer items-center justify-center rounded-full h-10 w-10 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-2xl">search</span>
+</button>
+</div>
+</div>
+<div class="flex gap-3 p-4 overflow-x-auto no-scrollbar max-w-md mx-auto">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-xl bg-primary px-5 text-black shadow-lg shadow-primary/20">
+<p class="text-sm font-bold">All</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-xl bg-white/5 border border-white/10 px-5 text-secondary-text transition-colors hover:bg-white/10">
+<span class="material-symbols-outlined text-sm material-symbols-fill">check_circle</span>
+<p class="text-sm font-medium">Healthy</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-xl bg-white/5 border border-white/10 px-5 text-secondary-text transition-colors hover:bg-white/10">
+<span class="material-symbols-outlined text-sm material-symbols-fill">coronavirus</span>
+<p class="text-sm font-medium">Disease</p>
+</button>
+</div>
+</header>
+<main class="max-w-md mx-auto pb-40">
+<div class="grid grid-cols-2 gap-3 p-4">
+<div class="group relative flex flex-col bg-card-oled rounded-2xl overflow-hidden border border-white/10 shadow-lg">
+<div class="aspect-square bg-cover bg-center relative" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAzJXpYETHDqhm1nSi-iBWOsSsU5W9ZkbN_noX2aCT0I8HQQeq0Z72oU1sdbHZPNtAfgAAGD6EYBO5LNNkK56Vt5Q49HK_6ZA8iEXJTVNtxONCzAxXrTjVQ-p0C9Z87XfhqjRVqmPse2IIywkQFdIEpj0-hDSxCuzEg5fBGVFD4OpY2hw9yDQ7AWn4JoLWC_G2z1E3YrMbYAmId0NQQIMoXJJa2bJt7V9NHJZxCM9LsFVsM8Bsaysk12Os13Fxz0RqKrZwYQ6a16SSf");'>
+<div class="absolute top-2 right-2 flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary text-black text-[10px] font-bold uppercase tracking-wider shadow-lg">
+<span class="material-symbols-outlined text-[12px] material-symbols-fill">verified</span>
+                    Healthy
+                </div>
+</div>
+<div class="p-3">
+<h3 class="text-sm font-semibold leading-tight truncate text-white">Ice Plant</h3>
+<div class="mt-2 flex flex-col gap-0.5">
+<p class="text-[11px] text-secondary-text flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">calendar_today</span> Oct 26, 2023
+                    </p>
+<p class="text-[10px] text-primary font-medium">2 hours ago</p>
+</div>
+</div>
+</div>
+<div class="group relative flex flex-col bg-card-oled rounded-2xl overflow-hidden border border-white/10 shadow-lg">
+<div class="aspect-square bg-cover bg-center relative" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDomz3yrk5d_iho2SbHkONOiIW_NvYhm6m6Jh20SLRn_dT2eNZ74MReN6NDWGcp8AASsGgMZRyUlNRz2GrTISYzn_Qa3YlGojfYmZxb8bbz53B51JRGY6uIRrHKQWbzbOkCVrHwPlgcrFDQFYV3nVwQfs2WSzUd03kmZdOFOmsHZ1vTyvukKorcU7MdsKPzX4CO7DBtB2-IfLLdWH5uLSzZwmVucd-56dXnB-7V_iW0N-T96pqe0R2XczOqGf8IS8T0S31ZNXyS8u1B");'>
+<div class="absolute top-2 right-2 flex items-center gap-1 px-2.5 py-1 rounded-lg bg-danger text-white text-[10px] font-bold uppercase tracking-wider shadow-lg">
+<span class="material-symbols-outlined text-[12px] material-symbols-fill">warning</span>
+                    Disease
+                </div>
+</div>
+<div class="p-3">
+<h3 class="text-sm font-semibold leading-tight truncate text-white">Tomato</h3>
+<div class="mt-2 flex flex-col gap-0.5">
+<p class="text-[11px] text-secondary-text flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">calendar_today</span> Oct 25, 2023
+                    </p>
+<p class="text-[10px] text-danger font-medium">Yesterday</p>
+</div>
+</div>
+</div>
+<div class="group relative flex flex-col bg-card-oled rounded-2xl overflow-hidden border border-white/10 shadow-lg">
+<div class="aspect-square bg-cover bg-center relative" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBRcIUYqSzo5QrS8BhiS1JbBjOb7tl-MemHJds95wI95bGpdVupLu-7EBFilKAJaDkSh70Vq6sr9YCRB7WXDxRsBoQjVQ670TDDKB05lAGfngRjT6D8ELFhDihjL1Zp3_SehVeeBZX6fDIer_sxWap0-eAo1S5MJoiNqafsF3Qo9c2vLokK5hO9Pw-P4-tWXjkFz8xhiWLKSG582N5z2FMmwXqkUqWVS5612u1RcwRVaKRyU6G5mOPqxpwoobaD5oI3drmRdCWcEct_");'>
+<div class="absolute top-2 right-2 flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary text-black text-[10px] font-bold uppercase tracking-wider shadow-lg">
+<span class="material-symbols-outlined text-[12px] material-symbols-fill">verified</span>
+                    Healthy
+                </div>
+</div>
+<div class="p-3">
+<h3 class="text-sm font-semibold leading-tight truncate text-white">Bell Pepper</h3>
+<div class="mt-2 flex flex-col gap-0.5">
+<p class="text-[11px] text-secondary-text flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">calendar_today</span> Oct 24, 2023
+                    </p>
+</div>
+</div>
+</div>
+<div class="group relative flex flex-col bg-card-oled rounded-2xl overflow-hidden border border-white/10 shadow-lg">
+<div class="aspect-square bg-cover bg-center relative" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC8lCIb6S8sJ8p8FsablMIku4YIUdcPZa35-oz4ef3TR35C7DEPWCDvwKhZtyAvkmhuzJED4DgJm18kBNvfk0uBiMsxFS0HBpcfwZ_hU1Q8OoGpS043vfvygDIzux4lKVbnc8DVmZNSvN_2875pV84E4jWh1vGNs6JZARmzDkF5vTKYnCs31L3PffZbulUGv-SuwaxsA4YOmAX6M75MM-o7kzgPLDiMZe2Ck9IWXuj1fF4lQ0VeP0BWZmsMWBcyf8N_ZzCUZFv4HLML");'>
+<div class="absolute top-2 right-2 flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary text-black text-[10px] font-bold uppercase tracking-wider shadow-lg">
+<span class="material-symbols-outlined text-[12px] material-symbols-fill">verified</span>
+                    Healthy
+                </div>
+</div>
+<div class="p-3">
+<h3 class="text-sm font-semibold leading-tight truncate text-white">Sweet Corn</h3>
+<div class="mt-2 flex flex-col gap-0.5">
+<p class="text-[11px] text-secondary-text flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">calendar_today</span> Oct 23, 2023
+                    </p>
+</div>
+</div>
+</div>
+<div class="group relative flex flex-col bg-card-oled rounded-2xl overflow-hidden border border-white/10 shadow-lg">
+<div class="aspect-square bg-cover bg-center relative" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAWDLF5DBS-hv1VvtaP8AW_jODLl5vhV5qZ3n1UoAlUGHbQGahXMZOf6MIB_wuoiFd6W42o5bGRSoW_RQ0bVZUgcmUvMlBJsYxlwTzIDbAGcczW6uV2Or-WREs4MqH35yvA6FHAznpftzVpqIT2Q6isnhvmGMKgXPqEjIPwhIt2FKySJk_KpKhD8ehrN7fXaJ-nZt62CcQx8RRmZEUqV_wmtET4eeECpobKyrRnZ5HRVtVa4liVBQNfOSMsSI6jkhXNgfT5UR_ljnGt");'>
+<div class="absolute top-2 right-2 flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary text-black text-[10px] font-bold uppercase tracking-wider shadow-lg">
+<span class="material-symbols-outlined text-[12px] material-symbols-fill">verified</span>
+                    Healthy
+                </div>
+</div>
+<div class="p-3">
+<h3 class="text-sm font-semibold leading-tight truncate text-white">Wheat</h3>
+<div class="mt-2 flex flex-col gap-0.5">
+<p class="text-[11px] text-secondary-text flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">calendar_today</span> Oct 20, 2023
+                    </p>
+</div>
+</div>
+</div>
+<div class="group relative flex flex-col bg-card-oled rounded-2xl overflow-hidden border border-white/10 shadow-lg">
+<div class="aspect-square bg-cover bg-center relative" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBmDFLmONVLhhwSnlolePbPEJ80Go3rCOhMxDkY9qE1n4WU97r1g7aJQxhbysIMs7qq2k3_2KVF5xgVi63L6QS6Zmslju0IwmR12Fkp4FQT_TggsjjdJYtcvX8zSgBOrmXQsx8T457OCDFMWDo78CMAhajgz1Bc4yzPHC812G2HflFt4TVvHDf8LCD2Y0zCMjkqAEhfxBjcqyLmAZDN9LhTY10JWGhFtzQKrArHhSBQsmbJP4L2mczUQCUkOrF1Sj_TI0lvGukxr70G");'>
+<div class="absolute top-2 right-2 flex items-center gap-1 px-2.5 py-1 rounded-lg bg-danger text-white text-[10px] font-bold uppercase tracking-wider shadow-lg">
+<span class="material-symbols-outlined text-[12px] material-symbols-fill">warning</span>
+                    Disease
+                </div>
+</div>
+<div class="p-3">
+<h3 class="text-sm font-semibold leading-tight truncate text-white">Soybean</h3>
+<div class="mt-2 flex flex-col gap-0.5">
+<p class="text-[11px] text-secondary-text flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">calendar_today</span> Oct 18, 2023
+                    </p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 z-50 max-w-md mx-auto">
+<div class="relative flex justify-center -mb-8 z-50">
+<div class="bg-primary rounded-full p-4 fab-glow border-4 border-background-oled cursor-pointer active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined text-black text-3xl font-bold">center_focus_strong</span>
+</div>
+</div>
+<div class="flex items-center justify-between border-t border-white/10 bg-background-oled/95 backdrop-blur-2xl px-2 pb-8 pt-3">
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-secondary-text/60 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">home</span>
+<p class="text-[10px] font-bold uppercase tracking-widest">Home</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined text-2xl material-symbols-fill">history</span>
+<p class="text-[10px] font-bold uppercase tracking-widest">History</p>
+</a>
+<div class="flex-1 w-16"></div>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-secondary-text/60 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">eco</span>
+<p class="text-[10px] font-bold uppercase tracking-widest">Growth</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-secondary-text/60 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">settings</span>
+<p class="text-[10px] font-bold uppercase tracking-widest">Profile</p>
+</a>
+</div>
+</nav>
+<div class="h-6 bg-background-oled fixed bottom-0 left-0 right-0 max-w-md mx-auto pointer-events-none"></div>
+
+</body></html>
