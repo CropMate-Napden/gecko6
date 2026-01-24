@@ -57,7 +57,7 @@ const CameraView: React.FC<CameraViewProps> = ({ onCapture, onCancel }) => {
   };
 
   return (
-      // 1. FULL SCREEN BACKDROP
+      // 1. FULL SCREEN BACKDROP 2
       // bg-black/80 covers the "black line" and everything else behind the modal
       // z-[100] ensures it is on top of everything
       <div className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6">
