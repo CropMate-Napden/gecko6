@@ -365,15 +365,6 @@ const App: React.FC = () => {
         {renderContent()}
       </main>
 
-      <footer className="py-8 border-t border-gray-800 bg-gray-900 mt-auto">
-        <div className="max-w-7xl mx-auto px-4 text-center text-sm text-gray-500 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p>{t('allRightsReserved')}</p>
-          <p className="flex items-center gap-2">
-            {t('poweredBy')} <span className="font-semibold text-emerald-400">Gemini AI</span> • {t('builtFor')}
-          </p>
-        </div>
-      </footer>
-
       <style>{`
         @keyframes scan {
           0% { top: 0; opacity: 0; }
