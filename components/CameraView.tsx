@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useState } from 'react';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
 
 interface CameraViewProps {
   onCapture: (base64Image: string) => void;
@@ -6,37 +6,51 @@ interface CameraViewProps {
 }
 
 const CameraView: React.FC<CameraViewProps> = ({ onCapture, onCancel }) => {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
   const [stream, setStream] = useState<MediaStream | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  // 1. Initialize Camera (Get the stream only)
+  // We use a "Callback Ref" to handle the video element.
+  // This guarantees we only try to play video when the DOM is 100% ready.
+  const videoRef = useCallback((node: HTMLVideoElement | null) => {
+    if (node && stream) {
+      node.srcObject = stream;
+      node.onloadedmetadata = () => {
+        node.play().catch((e) => console.error("Play Error:", e));
+      };
+    }
+  }, [stream]);
+
+  // Use a standard ref for the canvas since we only need it on button click
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  // Initialize Camera Stream
   useEffect(() => {
     let currentStream: MediaStream | null = null;
     let isMounted = true;
 
     async function initCamera() {
       try {
-        // We remove specific resolution constraints to prevent hardware failures
         const s = await navigator.mediaDevices.getUserMedia({
-          video: {
-            facingMode: 'environment'
-          },
-          audio: false
+          video: { facingMode: 'environment' }, // Default to environment
+          audio: false,
         });
 
         if (isMounted) {
-          currentStream = s;
           setStream(s);
+          currentStream = s;
         } else {
-          // Component unmounted before stream was ready
           s.getTracks().forEach(t => t.stop());
         }
       } catch (err: any) {
-        console.error("Camera Error:", err);
-        if (isMounted) {
-          setError(err.message || "Camera access denied");
+        // Fallback: If 'environment' fails, try ANY camera (common on laptops)
+        try {
+          const sFallback = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+          if (isMounted) {
+            setStream(sFallback);
+            currentStream = sFallback;
+          }
+        } catch (fallbackErr) {
+          setError("Camera access denied or unavailable.");
         }
       }
     }
@@ -46,100 +60,79 @@ const CameraView: React.FC<CameraViewProps> = ({ onCapture, onCancel }) => {
     return () => {
       isMounted = false;
       if (currentStream) {
-        currentStream.getTracks().forEach(track => track.stop());
+        currentStream.getTracks().forEach((track) => track.stop());
       }
     };
   }, []);
 
-  // 2. Attach Stream to Video (React to stream state changes)
-  useEffect(() => {
-    if (!videoRef.current || !stream) return;
-
-    const video = videoRef.current;
-    video.srcObject = stream;
-
-    // Attempt playback immediately
-    video.play().catch(e => console.log("Play interrupted (normal during setup):", e));
-
-  }, [stream]); // Re-run whenever stream is ready
-
   const takePhoto = () => {
-    if (videoRef.current && canvasRef.current) {
-      const video = videoRef.current;
-      const canvas = canvasRef.current;
+    // We have to find the video element manually since we are using a callback ref
+    const video = document.querySelector('video');
 
-      // Ensure we capture exact video dimensions
+    if (video && canvasRef.current) {
+      const canvas = canvasRef.current;
       canvas.width = video.videoWidth;
       canvas.height = video.videoHeight;
-
       const context = canvas.getContext('2d');
       if (context) {
         context.drawImage(video, 0, 0, canvas.width, canvas.height);
-        const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
-        const base64 = dataUrl.split(',')[1];
-        onCapture(base64);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+        onCapture(dataUrl.split(',')[1]);
       }
     }
   };
 
   return (
       <div className="fixed inset-0 z-[60] bg-black">
-        {/* Error State UI */}
         {error && (
-            <div className="absolute inset-0 z-50 flex items-center justify-center p-4">
-              <div className="bg-red-900/80 text-white p-4 rounded-lg max-w-sm text-center backdrop-blur">
-                <p className="font-bold">Camera Error</p>
-                <p className="text-sm mt-1">{error}</p>
-                <button onClick={onCancel} className="mt-4 px-4 py-2 bg-white text-black rounded text-sm font-medium">
-                  Close
-                </button>
-              </div>
+            <div className="absolute top-10 left-0 right-0 z-50 flex justify-center">
+              <div className="bg-red-600 text-white px-4 py-2 rounded shadow-lg">{error}</div>
             </div>
         )}
 
-        <div className="absolute inset-0 bg-black">
-          <video
-              ref={videoRef}
-              autoPlay
-              playsInline
-              muted
-              className="w-full h-full object-cover"
-          />
+        {/* Video Layer */}
+        <div className="absolute inset-0 flex items-center justify-center bg-black">
+          {stream && (
+              <video
+                  ref={videoRef}
+                  autoPlay
+                  playsInline
+                  muted
+                  className="w-full h-full object-cover" // Try removing 'object-cover' if it still looks weird
+              />
+          )}
           <canvas ref={canvasRef} className="hidden" />
         </div>
 
-        <div className="absolute inset-0 flex flex-col justify-between z-10">
+        {/* UI Overlay Layer */}
+        <div className="absolute inset-0 flex flex-col justify-between z-10 pointer-events-none">
           {/* Header */}
-          <div className="flex justify-between items-center p-4 text-white bg-black/40 backdrop-blur-sm">
-            <button onClick={onCancel} className="p-2 bg-white/10 rounded-full hover:bg-white/20 transition-colors">
+          <div className="flex justify-between items-center p-4 bg-gradient-to-b from-black/60 to-transparent pointer-events-auto">
+            <button onClick={onCancel} className="p-2 bg-white/20 backdrop-blur-md rounded-full text-white">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
-            <span className="font-medium text-lg">Analyze Crop</span>
-            <div className="w-10"></div>
           </div>
 
-          {/* Capture Area */}
-          <div className="flex-1 flex flex-col justify-end items-center relative">
-            {/* Viewfinder Overlay */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100%-60px)] aspect-square max-w-md pointer-events-none">
-              <div className="w-full h-full border-2 border-white/50 rounded-lg relative">
-                <div className="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-emerald-500 -mt-1 -ml-1"></div>
-                <div className="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-emerald-500 -mt-1 -mr-1"></div>
-                <div className="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-emerald-500 -mb-1 -ml-1"></div>
-                <div className="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-emerald-500 -mb-1 -mr-1"></div>
-              </div>
-            </div>
+          {/* Footer / Capture Button */}
+          <div className="p-8 flex justify-center items-center bg-gradient-to-t from-black/60 to-transparent pointer-events-auto">
+            <button
+                onClick={takePhoto}
+                className="w-20 h-20 bg-white rounded-full border-4 border-gray-300 shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all"
+            >
+              <div className="w-16 h-16 rounded-full border-2 border-black/10"></div>
+            </button>
+          </div>
+        </div>
 
-            <div className="w-full p-6 sm:p-8 flex justify-center items-center bg-black/40 backdrop-blur-sm">
-              <button
-                  onClick={takePhoto}
-                  className="w-16 h-16 sm:w-20 sm:h-20 bg-white rounded-full p-1 border-4 border-gray-400 hover:scale-105 active:scale-95 transition-transform shadow-lg"
-              >
-                <div className="w-full h-full bg-white rounded-full border-2 border-black/20"></div>
-              </button>
-            </div>
+        {/* Viewfinder Square (Visual only) */}
+        <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
+          <div className="w-64 h-64 border-2 border-white/30 rounded-lg relative">
+            <div className="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-emerald-400 -mt-[2px] -ml-[2px]"></div>
+            <div className="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-emerald-400 -mt-[2px] -mr-[2px]"></div>
+            <div className="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-emerald-400 -mb-[2px] -ml-[2px]"></div>
+            <div className="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-emerald-400 -mb-[2px] -mr-[2px]"></div>
           </div>
         </div>
       </div>
