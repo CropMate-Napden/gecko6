@@ -59,7 +59,7 @@ const CameraView: React.FC<CameraViewProps> = ({ onCapture, onCancel }) => {
   return (
       // CHANGE 1: z-[99999] ensures it is on top of EVERYTHING (including your sticky footers)
       // CHANGE 2: bg-black (Solid) instead of transparent, so the background app is completely hidden
-      <div className="fixed inset-0 z-[99999] bg-black flex items-center justify-center p-4">
+      <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4">
 
         {/* Container */}
         <div className="relative w-full max-w-lg bg-gray-900 border border-gray-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
