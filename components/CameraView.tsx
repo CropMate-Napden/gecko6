@@ -7,97 +7,34 @@ interface CameraViewProps {
 
 const CameraView: React.FC<CameraViewProps> = ({ onCapture, onCancel }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  // We use this to trigger a re-render if camera fails
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let stream: MediaStream | null = null;
-    let animationFrameId: number;
-    let isMounted = true;
 
-    async function startCamera() {
+    const startCamera = async () => {
       try {
-        // 1. Get the Raw Stream (Same logic as the working "Red Screen" test)
+        // 1. SIMPLEST REQUEST: This is the exact logic that worked in the red screen test.
         stream = await navigator.mediaDevices.getUserMedia({
-          video: true, // Simple request, works on all devices
+          video: true, // No fancy constraints, just give us video.
           audio: false
         });
 
-        if (!isMounted) return;
-
-        // 2. Attach to the HIDDEN video element
+        // 2. IMMEDIATE ATTACH: Link stream to video element
         if (videoRef.current) {
           videoRef.current.srcObject = stream;
-          // Wait for metadata to be ready
-          videoRef.current.onloadedmetadata = () => {
-            if (videoRef.current) {
-              videoRef.current.play().catch(e => console.error("Play error:", e));
-            }
-          };
+          // We don't wait for metadata here, we let the video tag handle it via autoPlay
         }
-
       } catch (err) {
-        console.error("Camera Error:", err);
-        setError("Unable to access camera.");
+        console.error("Camera Init Error:", err);
+        setError("Camera access denied or unavailable.");
       }
-    }
-
-    // 3. THE RENDER LOOP
-    // This manually paints the video frames to the canvas 60 times a second.
-    // It bypasses the CSS rendering bugs that hide standard <video> tags.
-    const renderLoop = () => {
-      if (videoRef.current && canvasRef.current) {
-        const video = videoRef.current;
-        const canvas = canvasRef.current;
-
-        // Check if video is actually playing and has data
-        if (video.readyState === video.HAVE_ENOUGH_DATA) {
-          // Set canvas dimensions to match video stream (only needs to happen once ideally, but safe here)
-          // We use the container's size to ensure full screen coverage
-          const container = canvas.parentElement;
-          if (container) {
-            canvas.width = container.clientWidth;
-            canvas.height = container.clientHeight;
-          }
-
-          const ctx = canvas.getContext('2d');
-          if (ctx) {
-            // "Object-Cover" Logic for Canvas
-            // We need to calculate how to draw the video so it fills the screen without stretching
-            const videoRatio = video.videoWidth / video.videoHeight;
-            const canvasRatio = canvas.width / canvas.height;
-
-            let drawWidth, drawHeight, startX, startY;
-
-            if (canvasRatio > videoRatio) {
-              drawWidth = canvas.width;
-              drawHeight = canvas.width / videoRatio;
-              startX = 0;
-              startY = (canvas.height - drawHeight) / 2;
-            } else {
-              drawWidth = canvas.height * videoRatio;
-              drawHeight = canvas.height;
-              startX = (canvas.width - drawWidth) / 2;
-              startY = 0;
-            }
-
-            ctx.drawImage(video, startX, startY, drawWidth, drawHeight);
-          }
-        }
-      }
-
-      // Request next frame
-      animationFrameId = requestAnimationFrame(renderLoop);
     };
 
     startCamera();
-    renderLoop();
 
+    // Cleanup: Stop the camera when we close this component
     return () => {
-      isMounted = false;
-      cancelAnimationFrame(animationFrameId);
       if (stream) {
         stream.getTracks().forEach(track => track.stop());
       }
@@ -105,69 +42,92 @@ const CameraView: React.FC<CameraViewProps> = ({ onCapture, onCancel }) => {
   }, []);
 
   const takePhoto = () => {
-    if (canvasRef.current) {
-      // Just grab the current frame from the canvas
-      const dataUrl = canvasRef.current.toDataURL('image/jpeg', 0.85);
-      onCapture(dataUrl.split(',')[1]);
+    if (videoRef.current) {
+      const video = videoRef.current;
+
+      // Create a temporary canvas to grab the frame
+      const canvas = document.createElement('canvas');
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        ctx.drawImage(video, 0, 0);
+        // High quality JPEG export
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
+        const base64 = dataUrl.split(',')[1];
+        onCapture(base64);
+      }
     }
   };
 
   return (
-      <div className="fixed inset-0 z-[100] bg-black overflow-hidden">
+      // ROOT CONTAINER: Fixed full screen, black background
+      <div className="fixed inset-0 z-[9999] bg-black flex flex-col">
 
-        {/* 1. HIDDEN VIDEO SOURCE (Data only, not for display) */}
-        <video
-            ref={videoRef}
-            playsInline
-            muted
-            autoPlay
-            className="hidden" // Completely remove from layout
-        />
+        {/* -------------------------------------------------- */}
+        {/* LAYER 1: THE VIDEO (First in DOM = Bottom Layer)   */}
+        {/* -------------------------------------------------- */}
+        <div className="absolute inset-0 w-full h-full">
+          <video
+              ref={videoRef}
+              autoPlay
+              playsInline
+              muted
+              // Object-cover ensures it fills the screen without stretching
+              className="w-full h-full object-cover"
+          />
+        </div>
 
-        {/* 2. VISIBLE CANVAS DISPLAY (The actual render) */}
-        <canvas
-            ref={canvasRef}
-            className="absolute inset-0 w-full h-full block"
-        />
+        {/* -------------------------------------------------- */}
+        {/* LAYER 2: THE UI (Last in DOM = Top Layer)          */}
+        {/* -------------------------------------------------- */}
+        <div className="absolute inset-0 flex flex-col justify-between pointer-events-none">
 
-        {/* 3. UI OVERLAY */}
-        <div className="absolute inset-0 z-20 flex flex-col justify-between pointer-events-none">
-
-          {/* Header */}
-          <div className="flex justify-between items-center p-4 bg-gradient-to-b from-black/60 to-transparent pointer-events-auto">
+          {/* TOP BAR */}
+          <div className="flex justify-between items-center p-6 bg-gradient-to-b from-black/80 to-transparent pointer-events-auto">
             <button
                 onClick={onCancel}
-                className="p-2 bg-white/20 rounded-full text-white hover:bg-white/30 transition-all"
+                className="p-3 bg-white/10 backdrop-blur-md rounded-full text-white border border-white/20 active:scale-95 transition-all"
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
-            {error && <span className="text-red-500 bg-black/50 px-2 py-1 rounded text-xs">{error}</span>}
+
+            {error && (
+                <div className="bg-red-500/90 text-white px-4 py-2 rounded-lg text-sm font-medium backdrop-blur-sm">
+                  {error}
+                </div>
+            )}
           </div>
 
-          {/* Center Scan Square */}
+          {/* CENTER SCANNER UI (Visual Only) */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 sm:w-80 sm:h-80">
-            <div className="w-full h-full border-2 border-white/40 rounded-lg relative shadow-[0_0_0_9999px_rgba(0,0,0,0.5)]">
-              <div className="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-emerald-400 -mt-[2px] -ml-[2px]"></div>
-              <div className="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-emerald-400 -mt-[2px] -mr-[2px]"></div>
-              <div className="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-emerald-400 -mb-[2px] -ml-[2px]"></div>
-              <div className="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-emerald-400 -mb-[2px] -mr-[2px]"></div>
+            <div className="w-full h-full border border-white/30 rounded-xl relative shadow-[0_0_0_9999px_rgba(0,0,0,0.5)]">
+              {/* Scanner Corners */}
+              <div className="absolute top-0 left-0 w-10 h-10 border-t-4 border-l-4 border-emerald-400 rounded-tl-xl -mt-1 -ml-1"></div>
+              <div className="absolute top-0 right-0 w-10 h-10 border-t-4 border-r-4 border-emerald-400 rounded-tr-xl -mt-1 -mr-1"></div>
+              <div className="absolute bottom-0 left-0 w-10 h-10 border-b-4 border-l-4 border-emerald-400 rounded-bl-xl -mb-1 -ml-1"></div>
+              <div className="absolute bottom-0 right-0 w-10 h-10 border-b-4 border-r-4 border-emerald-400 rounded-br-xl -mb-1 -mr-1"></div>
+
+              {/* Helper Text */}
+              <p className="absolute -bottom-12 w-full text-center text-white/90 font-medium drop-shadow-md tracking-wide">
+                Position plant in frame
+              </p>
             </div>
-            <p className="absolute -bottom-8 left-0 right-0 text-center text-white/80 text-sm font-medium drop-shadow-md">
-              Position crop in frame
-            </p>
           </div>
 
-          {/* Footer */}
-          <div className="p-8 flex justify-center items-center bg-gradient-to-t from-black/60 to-transparent pointer-events-auto">
+          {/* BOTTOM BAR / SHUTTER */}
+          <div className="p-10 flex justify-center items-center bg-gradient-to-t from-black/80 to-transparent pointer-events-auto">
             <button
                 onClick={takePhoto}
-                className="w-20 h-20 bg-white rounded-full border-4 border-gray-300 shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all"
+                className="w-20 h-20 bg-white rounded-full border-4 border-gray-200 shadow-2xl flex items-center justify-center hover:scale-105 active:scale-95 transition-transform duration-100"
             >
-              <div className="w-16 h-16 rounded-full border-2 border-black/10"></div>
+              <div className="w-16 h-16 bg-white rounded-full border-2 border-black/10"></div>
             </button>
           </div>
+
         </div>
       </div>
   );
