@@ -7,7 +7,8 @@ const getAI = () => new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KE
 
 // Define model priority list based on verified available models.
 const MODEL_PRIORITY = [
-  'models/gemini-3-flash-preview',
+  'models/gemini-3-pro',
+  'models/gemini-3-flash',
   'models/gemini-2.5-pro',
   'models/gemini-2.5-flash',
   'models/gemma-3-27b-it'
