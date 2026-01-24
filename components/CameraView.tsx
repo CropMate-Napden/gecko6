@@ -9,102 +9,134 @@ const CameraView: React.FC<CameraViewProps> = ({ onCapture, onCancel }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [debugLog, setDebugLog] = useState<string[]>([]);
+  const [activeLabel, setActiveLabel] = useState<string>("Unknown Camera");
 
-  // Helper to add logs to the screen
   const log = (msg: string) => {
-    console.log(`[Camera] ${msg}`);
-    setDebugLog(prev => [...prev.slice(-4), msg]); // Keep last 5 logs
+    // console.log(`[Camera] ${msg}`); // Uncomment for console logs
+    setDebugLog(prev => [...prev.slice(-4), msg]);
   };
 
   useEffect(() => {
     let stream: MediaStream | null = null;
+    let animationFrameId: number;
     let isMounted = true;
 
     async function startCamera() {
       try {
-        log("Requesting camera access...");
+        log("Init...");
 
-        // 1. SIMPLEST POSSIBLE REQUEST (No facingMode, no resolution constraints)
-        // This ensures it works on laptops, desktops, and mobiles indiscriminately.
+        // 1. Get Stream
         stream = await navigator.mediaDevices.getUserMedia({
-          video: true,
+          video: { facingMode: 'environment' }, // Try rear camera first
           audio: false
         });
 
-        if (!isMounted) {
-          stream.getTracks().forEach(t => t.stop());
-          return;
+        if (!isMounted) return;
+
+        // 2. Log Camera Name (To check if it's a virtual camera)
+        const track = stream.getVideoTracks()[0];
+        if (track) {
+          setActiveLabel(track.label);
+          log(`Cam: ${track.label.substring(0, 20)}...`);
         }
 
-        log("Stream obtained. Tracks: " + stream.getVideoTracks().length);
-
+        // 3. Attach to hidden video element
         if (videoRef.current) {
           videoRef.current.srcObject = stream;
-          log("Attached stream to video element.");
-
-          // Explicitly attempt play
-          try {
-            await videoRef.current.play();
-            log("Play() command successful.");
-          } catch (playErr: any) {
-            log("Play() failed: " + playErr.message);
-          }
+          // Wait for metadata to load before playing
+          videoRef.current.onloadedmetadata = () => {
+            if(videoRef.current) videoRef.current.play().catch(e => log("Play err: " + e.message));
+          };
         }
+
       } catch (err: any) {
-        log("FATAL ERROR: " + err.message);
-        alert("Camera Error: " + err.message);
+        // Fallback to any camera if environment fails
+        try {
+          log("Env cam failed, trying default...");
+          stream = await navigator.mediaDevices.getUserMedia({ video: true });
+          if (videoRef.current && isMounted) {
+            videoRef.current.srcObject = stream;
+            videoRef.current.play();
+          }
+        } catch (e: any) {
+          log("FATAL: " + e.message);
+        }
       }
     }
 
+    // 4. THE RENDER LOOP: Draw video to canvas 30fps
+    const renderLoop = () => {
+      if (videoRef.current && canvasRef.current) {
+        const video = videoRef.current;
+        const canvas = canvasRef.current;
+
+        // Only draw if video has data
+        if (video.readyState === video.HAVE_ENOUGH_DATA) {
+          // Set canvas size to match video (once)
+          if (canvas.width !== video.videoWidth) {
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            log(`Res: ${video.videoWidth}x${video.videoHeight}`);
+          }
+
+          const ctx = canvas.getContext('2d');
+          if (ctx) {
+            // Mirror effect if using front camera (optional, good for UX)
+            // ctx.translate(canvas.width, 0);
+            // ctx.scale(-1, 1);
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+          }
+        }
+      }
+      animationFrameId = requestAnimationFrame(renderLoop);
+    };
+
     startCamera();
+    renderLoop();
 
     return () => {
       isMounted = false;
-      log("Cleaning up stream...");
-      if (stream) {
-        stream.getTracks().forEach(track => track.stop());
-      }
+      cancelAnimationFrame(animationFrameId);
+      if (stream) stream.getTracks().forEach(track => track.stop());
     };
   }, []);
 
   const takePhoto = () => {
-    if (videoRef.current && canvasRef.current) {
-      const video = videoRef.current;
-      const canvas = canvasRef.current;
-      canvas.width = video.videoWidth;
-      canvas.height = video.videoHeight;
-      const context = canvas.getContext('2d');
-      if (context) {
-        context.drawImage(video, 0, 0, canvas.width, canvas.height);
-        const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
-        onCapture(dataUrl.split(',')[1]);
-      }
+    if (canvasRef.current) {
+      const dataUrl = canvasRef.current.toDataURL('image/jpeg', 0.85);
+      onCapture(dataUrl.split(',')[1]);
     }
   };
 
   return (
       <div className="fixed inset-0 z-[60] bg-black">
-        {/* --- DEBUG OVERLAY (Remove this after it works) --- */}
-        <div className="absolute top-20 left-4 z-[100] bg-black/80 text-red-400 p-2 text-xs font-mono rounded max-w-[300px] pointer-events-none">
-          <p className="font-bold border-b border-red-500 mb-1">DEBUG LOG:</p>
+        {/* Debug Info */}
+        <div className="absolute top-20 left-4 z-[100] bg-black/60 text-green-400 p-2 text-[10px] font-mono rounded pointer-events-none">
+          <p className="font-bold text-white">ACTIVE SOURCE:</p>
+          <p>{activeLabel}</p>
+          <div className="h-2"></div>
+          <p className="font-bold text-white">LOGS:</p>
           {debugLog.map((l, i) => <div key={i}>{l}</div>)}
         </div>
-        {/* ------------------------------------------------ */}
 
-        <div className="absolute inset-0 bg-black flex items-center justify-center">
+        <div className="absolute inset-0 bg-gray-900 flex items-center justify-center">
+          {/* HIDDEN VIDEO ELEMENT (Source) */}
           <video
               ref={videoRef}
-              autoPlay
               playsInline
               muted
-              onLoadedData={() => log("Event: LoadedData (Video has frames)")}
-              onWaiting={() => log("Event: Waiting (Buffering)")}
-              onPlaying={() => log("Event: Playing (Active)")}
+              autoPlay
+              className="absolute opacity-0 pointer-events-none w-1 h-1"
+          />
+
+          {/* VISIBLE CANVAS ELEMENT (Display) */}
+          <canvas
+              ref={canvasRef}
               className="w-full h-full object-cover"
           />
-          <canvas ref={canvasRef} className="hidden" />
         </div>
 
+        {/* UI Overlay */}
         <div className="absolute inset-0 flex flex-col justify-between z-10 pointer-events-none">
           <div className="flex justify-between items-center p-4 bg-gradient-to-b from-black/60 to-transparent pointer-events-auto">
             <button onClick={onCancel} className="p-2 bg-white/20 backdrop-blur-md rounded-full text-white hover:bg-white/30 transition">
@@ -112,8 +144,6 @@ const CameraView: React.FC<CameraViewProps> = ({ onCapture, onCancel }) => {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
-            <span className="text-white font-medium drop-shadow-md">CropMate AI</span>
-            <div className="w-10"></div>
           </div>
 
           <div className="p-8 flex justify-center items-center bg-gradient-to-t from-black/60 to-transparent pointer-events-auto">
@@ -125,7 +155,7 @@ const CameraView: React.FC<CameraViewProps> = ({ onCapture, onCancel }) => {
 
         {/* Scan Square */}
         <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-          <div className="w-64 h-64 border-2 border-white/30 rounded-lg relative">
+          <div className="w-64 h-64 border-2 border-white/30 rounded-lg relative shadow-[0_0_0_9999px_rgba(0,0,0,0.5)]">
             <div className="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-emerald-400 -mt-[2px] -ml-[2px]"></div>
             <div className="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-emerald-400 -mt-[2px] -mr-[2px]"></div>
             <div className="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-emerald-400 -mb-[2px] -ml-[2px]"></div>
