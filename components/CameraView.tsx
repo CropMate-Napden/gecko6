@@ -7,65 +7,46 @@ interface CameraViewProps {
 
 const CameraView: React.FC<CameraViewProps> = ({ onCapture, onCancel }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [stream, setStream] = useState<MediaStream | null>(null);
-  const [error, setError] = useState<string | null>(null);
 
+  // We don't need complex state, just the stream reference
   useEffect(() => {
-    let currentStream: MediaStream | null = null;
+    let stream: MediaStream | null = null;
 
     async function startCamera() {
       try {
-        // We use the simple, proven constraint from the "Ugly" test
-        const s = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: 'environment' }, // Prefer rear camera
+        // 1. USE THE EXACT LOGIC THAT WORKED IN THE "UGLY" FIX
+        // No 'facingMode', no 'ideal resolution'. Just raw access.
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: true,
           audio: false
         });
 
-        currentStream = s;
-        setStream(s);
-
         if (videoRef.current) {
-          videoRef.current.srcObject = s;
-          // Wait for data to load, then play
-          videoRef.current.onloadedmetadata = () => {
-            videoRef.current?.play().catch(e => console.error("Play error:", e));
-          };
+          videoRef.current.srcObject = stream;
+          // Force play immediately
+          await videoRef.current.play();
         }
-      } catch (err: any) {
+      } catch (err) {
         console.error("Camera Error:", err);
-        // Fallback: If rear camera fails, try ANY camera
-        try {
-          const sFallback = await navigator.mediaDevices.getUserMedia({ video: true });
-          currentStream = sFallback;
-          setStream(sFallback);
-          if(videoRef.current) {
-            videoRef.current.srcObject = sFallback;
-            videoRef.current.play();
-          }
-        } catch (e) {
-          setError("Could not access camera.");
-        }
+        alert("Camera failed to start. Please check permissions.");
+        onCancel();
       }
     }
 
     startCamera();
 
     return () => {
-      // Cleanup: Stop all tracks when component unmounts
-      if (currentStream) {
-        currentStream.getTracks().forEach(track => track.stop());
-      }
+      // Cleanup
+      if (stream) stream.getTracks().forEach(track => track.stop());
     };
   }, []);
 
   const takePhoto = () => {
     if (videoRef.current) {
       const video = videoRef.current;
-      // Create a temporary canvas for the capture
       const canvas = document.createElement('canvas');
       canvas.width = video.videoWidth;
       canvas.height = video.videoHeight;
-
       const ctx = canvas.getContext('2d');
       if (ctx) {
         ctx.drawImage(video, 0, 0);
@@ -76,19 +57,28 @@ const CameraView: React.FC<CameraViewProps> = ({ onCapture, onCancel }) => {
   };
 
   return (
-      <div className="fixed inset-0 z-[60] bg-black flex flex-col">
-        {/* 1. THE VIDEO LAYER (Absolute bottom) */}
-        <div className="absolute inset-0 z-0">
-          <video
-              ref={videoRef}
-              autoPlay
-              playsInline
-              muted
-              className="w-full h-full object-cover"
-          />
-        </div>
+      // PARENT: Fixed, Full Screen, z-index 60
+      // REMOVED 'bg-black' so it cannot obscure the video
+      <div className="fixed inset-0 z-[60] overflow-hidden bg-black">
 
-        {/* 2. THE OVERLAY LAYER (Absolute top) */}
+        {/* LAYER 1: VIDEO (The Background) */}
+        <video
+            ref={videoRef}
+            autoPlay
+            playsInline
+            muted
+            style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              zIndex: 1 // Lowest layer
+            }}
+        />
+
+        {/* LAYER 2: UI OVERLAY (The Controls) */}
         <div className="absolute inset-0 z-10 flex flex-col justify-between pointer-events-none">
 
           {/* Header */}
@@ -101,17 +91,13 @@ const CameraView: React.FC<CameraViewProps> = ({ onCapture, onCancel }) => {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
-
-            {error && (
-                <div className="bg-red-500/80 text-white text-xs px-3 py-1 rounded-full backdrop-blur-md">
-                  {error}
-                </div>
-            )}
           </div>
 
           {/* Center Scan Square (Visual Only) */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 sm:w-80 sm:h-80">
+            {/* The "Shadow" Box - dims the area outside the crop zone */}
             <div className="w-full h-full border-2 border-white/40 rounded-lg relative shadow-[0_0_0_9999px_rgba(0,0,0,0.5)]">
+              {/* Corners */}
               <div className="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-emerald-400 -mt-[2px] -ml-[2px]"></div>
               <div className="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-emerald-400 -mt-[2px] -mr-[2px]"></div>
               <div className="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-emerald-400 -mb-[2px] -ml-[2px]"></div>
