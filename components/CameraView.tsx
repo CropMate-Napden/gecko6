@@ -62,7 +62,7 @@ const CameraView: React.FC<CameraViewProps> = ({ onCapture, onCancel }) => {
       // !z-[999999] = Absurdly high z-index to sit on top of any footer/navbar
       // !bg-[#0b1120] = Matches your dark app background (based on screenshots) so it feels seamless
       // !h-[100dvh] = Forces full dynamic viewport height (fixes mobile browser bar issues)
-      <div className="!fixed !inset-0 !z-[999999] !bg-[#0b1120] flex items-center justify-center p-4 w-full h-full">
+      <div className="!fixed !inset-0 !z-[999999] flex items-center justify-center p-4 w-full h-full">
 
         {/* Container Card */}
         <div className="relative w-full max-w-lg bg-gray-900 border border-gray-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
