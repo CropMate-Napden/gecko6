@@ -20,6 +20,10 @@ const CameraView: React.FC<CameraViewProps> = ({ onCapture, onCancel }) => {
         setStream(s);
         if (videoRef.current) {
           videoRef.current.srcObject = s;
+          videoRef.current.play(); // Explicitly play the video
+          console.log("Camera stream successfully set to video element and play() called.");
+        } else {
+          console.log("Video ref not available when setting stream.");
         }
       } catch (err) {
         console.error("Error accessing camera:", err);
@@ -31,6 +35,7 @@ const CameraView: React.FC<CameraViewProps> = ({ onCapture, onCancel }) => {
 
     return () => {
       if (stream) {
+        console.log("Stopping camera stream.");
         stream.getTracks().forEach(track => track.stop());
       }
     };
@@ -55,7 +60,7 @@ const CameraView: React.FC<CameraViewProps> = ({ onCapture, onCancel }) => {
   return (
     <div className="fixed inset-0 z-[60] bg-black flex flex-col">
       {/* Header Controls */}
-      <div className="relative z-20 flex justify-between items-center p-4 text-white bg-black/50 backdrop-blur-sm">
+      <div className="flex justify-between items-center p-4 text-white bg-black/50 backdrop-blur-sm z-20">
         <button onClick={onCancel} className="p-2 bg-white/10 rounded-full hover:bg-white/20 transition-colors">
           <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -66,18 +71,19 @@ const CameraView: React.FC<CameraViewProps> = ({ onCapture, onCancel }) => {
       </div>
 
       {/* Camera Preview Layer */}
-      <div className="flex-1 relative overflow-hidden bg-black">
+      <div className="flex-1 relative overflow-hidden">
         <video 
           ref={videoRef} 
           autoPlay 
           playsInline 
-          className="absolute inset-0 w-full h-full object-cover"
+          muted // Added muted attribute
+          className="w-full h-full object-cover"
         />
         <canvas ref={canvasRef} className="hidden" />
         
         {/* Viewfinder Overlay */}
-        <div className="absolute inset-0 pointer-events-none z-10 flex items-center justify-center">
-          <div className="w-[80%] h-[60%] border-2 border-white/50 rounded-lg relative">
+        <div className="absolute inset-0 border-[30px] sm:border-[50px] border-black/40 pointer-events-none z-10">
+          <div className="w-full h-full border-2 border-white/50 rounded-lg relative">
             <div className="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-emerald-500 -mt-1 -ml-1"></div>
             <div className="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-emerald-500 -mt-1 -mr-1"></div>
             <div className="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-emerald-500 -mb-1 -ml-1"></div>
@@ -87,7 +93,7 @@ const CameraView: React.FC<CameraViewProps> = ({ onCapture, onCancel }) => {
       </div>
 
       {/* Footer Controls */}
-      <div className="relative z-20 p-6 sm:p-8 flex justify-center items-center bg-black/80 backdrop-blur-sm pb-10 sm:pb-8">
+      <div className="p-6 sm:p-8 flex justify-center items-center bg-black/80 backdrop-blur-sm pb-10 sm:pb-8 z-20">
         <button 
           onClick={takePhoto}
           className="w-16 h-16 sm:w-20 sm:h-20 bg-white rounded-full p-1 border-4 border-gray-400 hover:scale-105 active:scale-95 transition-transform shadow-lg shadow-white/20"
