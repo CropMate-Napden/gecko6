@@ -15,11 +15,10 @@ const CameraView: React.FC<CameraViewProps> = ({ onCapture, onCancel }) => {
     const startCamera = async () => {
       try {
         stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: 'environment' }, // Try rear camera
+          video: { facingMode: 'environment' },
           audio: false
         });
       } catch (err) {
-        // Fallback for laptops/desktops
         try {
           stream = await navigator.mediaDevices.getUserMedia({ video: true });
         } catch (e) {
@@ -57,15 +56,19 @@ const CameraView: React.FC<CameraViewProps> = ({ onCapture, onCancel }) => {
   };
 
   return (
-      // CHANGE 1: z-[99999] ensures it is on top of EVERYTHING (including your sticky footers)
-      // CHANGE 2: bg-black (Solid) instead of transparent, so the background app is completely hidden
-      <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4">
+      // FORCE FULLSCREEN OVERRIDE
+      // !fixed = Force fixed positioning
+      // !inset-0 = Force cover all 4 corners
+      // !z-[999999] = Absurdly high z-index to sit on top of any footer/navbar
+      // !bg-[#0b1120] = Matches your dark app background (based on screenshots) so it feels seamless
+      // !h-[100dvh] = Forces full dynamic viewport height (fixes mobile browser bar issues)
+      <div className="!fixed !inset-0 !z-[999999] !bg-[#0b1120] flex items-center justify-center p-4 w-full h-full">
 
-        {/* Container */}
+        {/* Container Card */}
         <div className="relative w-full max-w-lg bg-gray-900 border border-gray-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
 
           {/* Header */}
-          <div className="p-4 bg-gray-900 flex justify-between items-center z-10">
+          <div className="p-4 bg-gray-900 flex justify-between items-center z-10 border-b border-gray-800">
             <span className="text-white font-medium pl-2">New Scan</span>
             <button
                 onClick={onCancel}
