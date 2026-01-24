@@ -7,28 +7,31 @@ interface CameraViewProps {
 
 const CameraView: React.FC<CameraViewProps> = ({ onCapture, onCancel }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [stream, setStream] = useState<MediaStream | null>(null);
 
-  // We don't need complex state, just the stream reference
   useEffect(() => {
-    let stream: MediaStream | null = null;
+    let currentStream: MediaStream | null = null;
 
     async function startCamera() {
       try {
-        // 1. USE THE EXACT LOGIC THAT WORKED IN THE "UGLY" FIX
-        // No 'facingMode', no 'ideal resolution'. Just raw access.
-        stream = await navigator.mediaDevices.getUserMedia({
+        // 1. USE THE EXACT LOGIC THAT WORKED IN THE "UGLY" TEST
+        // We do not ask for specific resolution or facing mode.
+        const s = await navigator.mediaDevices.getUserMedia({
           video: true,
           audio: false
         });
 
+        currentStream = s;
+        setStream(s);
+
         if (videoRef.current) {
-          videoRef.current.srcObject = stream;
+          videoRef.current.srcObject = s;
           // Force play immediately
           await videoRef.current.play();
         }
       } catch (err) {
         console.error("Camera Error:", err);
-        alert("Camera failed to start. Please check permissions.");
+        alert("Camera failed. Please refresh and try again.");
         onCancel();
       }
     }
@@ -36,8 +39,9 @@ const CameraView: React.FC<CameraViewProps> = ({ onCapture, onCancel }) => {
     startCamera();
 
     return () => {
-      // Cleanup
-      if (stream) stream.getTracks().forEach(track => track.stop());
+      if (currentStream) {
+        currentStream.getTracks().forEach(track => track.stop());
+      }
     };
   }, []);
 
@@ -49,6 +53,9 @@ const CameraView: React.FC<CameraViewProps> = ({ onCapture, onCancel }) => {
       canvas.height = video.videoHeight;
       const ctx = canvas.getContext('2d');
       if (ctx) {
+        // Mirror the image if using front camera (optional, feels more natural)
+        // ctx.translate(canvas.width, 0);
+        // ctx.scale(-1, 1);
         ctx.drawImage(video, 0, 0);
         const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
         onCapture(dataUrl.split(',')[1]);
@@ -57,29 +64,23 @@ const CameraView: React.FC<CameraViewProps> = ({ onCapture, onCancel }) => {
   };
 
   return (
-      // PARENT: Fixed, Full Screen, z-index 60
-      // REMOVED 'bg-black' so it cannot obscure the video
-      <div className="fixed inset-0 z-[60] overflow-hidden bg-black">
+      // PARENT: High Z-Index to cover the dashboard
+      <div className="fixed inset-0 z-[100] bg-black overflow-hidden flex items-center justify-center">
 
-        {/* LAYER 1: VIDEO (The Background) */}
+        {/* LAYER 1: VIDEO (Bottom) */}
+        {/* Absolute positioning ensures it fills the screen */}
         <video
             ref={videoRef}
             autoPlay
             playsInline
             muted
-            style={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              zIndex: 1 // Lowest layer
-            }}
+            className="absolute top-0 left-0 w-full h-full object-cover"
         />
 
-        {/* LAYER 2: UI OVERLAY (The Controls) */}
-        <div className="absolute inset-0 z-10 flex flex-col justify-between pointer-events-none">
+        {/* LAYER 2: OVERLAY (Top) */}
+        {/* pointer-events-none lets clicks pass through to the video if needed,
+          but we re-enable pointer-events on buttons */}
+        <div className="absolute inset-0 pointer-events-none flex flex-col justify-between z-10">
 
           {/* Header */}
           <div className="flex justify-between items-center p-4 bg-gradient-to-b from-black/60 to-transparent pointer-events-auto">
