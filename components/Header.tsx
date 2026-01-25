@@ -122,7 +122,7 @@ const Header: React.FC<HeaderProps> = ({ currentTab, onNavigate, onLogout }) => 
                 </svg>
               </button>
               {isLanguageMenuOpen && (
-                <div className="absolute top-full right-0 mt-2 w-48 bg-primary rounded-lg shadow-lg border border-white/10 overflow-hidden">
+                <div className="absolute top-full right-0 mt-2 w-48 bg-primary rounded-lg shadow-lg border border-white/10 overflow-hidden max-h-40 overflow-y-auto">
                   {supportedLanguages.map(lang => (
                     <button
                       key={lang.code}
