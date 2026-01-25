@@ -9,7 +9,6 @@ import History from './components/History';
 import Resources from './components/Resources';
 import Chat from './components/Chat';
 import Auth from './components/Auth';
-import PWAInstallPrompt from './components/PWAInstallPrompt'; // Import the PWAInstallPrompt component
 import { analyzeCropImage } from './services/geminiService';
 import { AnalysisResult, AppState, HistoryItem } from './types';
 import { supabase } from './services/supabaseService';
@@ -128,7 +127,7 @@ const App: React.FC = () => {
     };
   }, []);
 
-  const closePWAInstallPrompt = () => {
+  const clearDeferredPrompt = () => {
     setDeferredPrompt(null);
   };
 
@@ -377,11 +376,17 @@ const App: React.FC = () => {
     );
   };
 
-  const isMobile = /Mobi|Android/i.test(navigator.userAgent);
-
   return (
     <div className="min-h-screen flex flex-col bg-background font-sans text-text-white selection:bg-secondary/20 selection:text-secondary transition-colors duration-300">
-      {session && <Header currentTab={state} onNavigate={setState} onLogout={handleLogout} />}
+      {session && (
+        <Header 
+          currentTab={state} 
+          onNavigate={setState} 
+          onLogout={handleLogout} 
+          deferredPrompt={deferredPrompt} 
+          clearDeferredPrompt={clearDeferredPrompt} 
+        />
+      )}
 
       <main className={`flex-1 flex flex-col items-center justify-center p-4 w-full max-w-7xl mx-auto ${session ? 'pt-24' : ''}`}>
         {renderContent()}
@@ -395,10 +400,6 @@ const App: React.FC = () => {
           100% { top: 100%; opacity: 0; }
         }
       `}</style>
-
-      {isMobile && deferredPrompt && (
-        <PWAInstallPrompt deferredPrompt={deferredPrompt} onClose={closePWAInstallPrompt} />
-      )}
     </div>
   );
 };
