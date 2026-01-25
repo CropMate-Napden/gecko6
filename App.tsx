@@ -250,21 +250,21 @@ const App: React.FC = () => {
               case AppState.IDLE:
                 return (
                   <div className="max-w-4xl w-full text-center py-12 px-6">
-                    <div className="inline-block mb-4 px-4 py-1.5 bg-emerald-900/30 border border-emerald-800 rounded-full text-emerald-400 text-sm font-semibold tracking-wide uppercase shadow-sm">
+                    <div className="inline-block mb-4 px-4 py-1.5 bg-secondary/10 border border-secondary/20 rounded-full text-secondary text-sm font-semibold tracking-wide uppercase shadow-sm">
                       {t('tagline')}
                     </div>
-                    <h1 className="text-5xl md:text-7xl font-extrabold text-white mb-6 tracking-tight leading-tight">
+                    <h1 className="text-5xl md:text-7xl font-extrabold text-text-white mb-6 tracking-tight leading-tight">
                       {t('mainHeading')} <br/>
-                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-teal-400">{t('appTitle')}</span>
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-secondary to-accent">{t('appTitle')}</span>
                     </h1>
-                    <p className="text-xl text-gray-300 mb-12 max-w-2xl mx-auto leading-relaxed">
+                    <p className="text-xl text-text-muted mb-12 max-w-2xl mx-auto leading-relaxed">
                       {t('subHeading')}
                     </p>
 
                     <div className="flex flex-col md:flex-row gap-6 justify-center items-center">
                       <button
                         onClick={() => setState(AppState.CAPTURING)}
-                        className="group w-full md:w-auto flex items-center justify-center space-x-3 bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-5 rounded-2xl font-bold text-lg transition-all shadow-xl shadow-emerald-900/20 hover:-translate-y-1 hover:shadow-2xl active:scale-95"
+                        className="group w-full md:w-auto flex items-center justify-center space-x-3 bg-accent hover:bg-opacity-90 text-primary px-8 py-5 rounded-2xl font-bold text-lg transition-all shadow-xl shadow-accent/20 hover:-translate-y-1 hover:shadow-2xl active:scale-95"
                       >
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 transition-transform group-hover:rotate-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
@@ -273,7 +273,7 @@ const App: React.FC = () => {
                         <span>{t('takeLivePhotoButton')}</span>
                       </button>
 
-                      <label className="group w-full md:w-auto flex items-center justify-center space-x-3 bg-gray-800 border-2 border-gray-700 text-emerald-400 hover:bg-gray-700 hover:border-gray-600 px-8 py-5 rounded-2xl font-bold text-lg cursor-pointer transition-all shadow-lg shadow-gray-900/20 hover:-translate-y-1 active:scale-95">
+                      <label className="group w-full md:w-auto flex items-center justify-center space-x-3 bg-card-background border-2 border-primary text-secondary hover:bg-primary hover:border-secondary/30 px-8 py-5 rounded-2xl font-bold text-lg cursor-pointer transition-all shadow-lg shadow-black/20 hover:-translate-y-1 active:scale-95">
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 transition-transform group-hover:-translate-y-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
                         </svg>
@@ -288,10 +288,10 @@ const App: React.FC = () => {
                         { title: t('pestDetectionFeatureTitle'), desc: t('pestDetectionFeatureDesc'), icon: "🐛", color: "bg-orange-900/30 text-orange-300" },
                         { title: t('expertCareFeatureTitle'), desc: t('expertCareFeatureDesc'), icon: "💧", color: "bg-blue-900/30 text-blue-300" }
                       ].map((feature, i) => (
-                        <div key={i} className="group bg-gray-800 p-8 rounded-3xl shadow-sm border border-gray-700 hover:shadow-xl hover:shadow-emerald-900/20 hover:border-emerald-800 transition-all duration-300 hover:-translate-y-1">
+                        <div key={i} className="group bg-card-background p-8 rounded-3xl shadow-sm border border-primary hover:shadow-xl hover:shadow-secondary/10 hover:border-secondary/20 transition-all duration-300 hover:-translate-y-1">
                           <div className={`w-14 h-14 ${feature.color} rounded-2xl flex items-center justify-center text-3xl mb-6 transition-transform group-hover:scale-110`}>{feature.icon}</div>
-                          <h3 className="text-xl font-bold text-white mb-3">{feature.title}</h3>
-                          <p className="text-gray-400 leading-relaxed">{feature.desc}</p>
+                          <h3 className="text-xl font-bold text-text-white mb-3">{feature.title}</h3>
+                          <p className="text-text-muted leading-relaxed">{feature.desc}</p>
                         </div>
                       ))}
                     </div>
@@ -311,8 +311,8 @@ const App: React.FC = () => {
                 return (
                   <div className="text-center">
                     <div className="relative w-64 h-64 mx-auto mb-10">
-                      <div className="absolute inset-0 border-4 border-emerald-800 rounded-3xl"></div>
-                      <div className="absolute top-0 left-0 w-full h-1 bg-emerald-500 rounded-full animate-[scan_2s_infinite] shadow-[0_0_20px_rgba(16,185,129,0.5)]"></div>
+                      <div className="absolute inset-0 border-4 border-primary rounded-3xl"></div>
+                      <div className="absolute top-0 left-0 w-full h-1 bg-accent rounded-full animate-[scan_2s_infinite] shadow-[0_0_20px_#A3E635]"></div>
                       {capturedImage && (
                         <img
                           src={`data:image/jpeg;base64,${capturedImage}`}
@@ -321,28 +321,28 @@ const App: React.FC = () => {
                         />
                       )}
                       <div className="absolute inset-0 flex items-center justify-center">
-                        <div className="w-3 h-3 bg-emerald-500 rounded-full animate-ping"></div>
+                        <div className="w-3 h-3 bg-accent rounded-full animate-ping"></div>
                       </div>
                     </div>
-                    <h2 className="text-3xl font-bold text-white mb-3">{t('analyzingSamples')}</h2>
-                    <p className="text-gray-300 text-lg">{t('analyzingSubtext')}</p>
+                    <h2 className="text-3xl font-bold text-text-white mb-3">{t('analyzingSamples')}</h2>
+                    <p className="text-text-muted text-lg">{t('analyzingSubtext')}</p>
                   </div>
                 );
               case AppState.RESULT:
                 return analysis && capturedImage ? <AnalysisView result={analysis} image={capturedImage} onReset={reset} /> : null;
               case AppState.ERROR:
                 return (
-                  <div className="max-w-md w-full bg-gray-800 p-10 rounded-3xl shadow-2xl border border-red-800 text-center">
+                  <div className="max-w-md w-full bg-card-background p-10 rounded-3xl shadow-2xl border border-red-800 text-center">
                     <div className="w-20 h-20 bg-red-900/30 text-red-400 rounded-full flex items-center justify-center mx-auto mb-6 animate-bounce">
                       <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                       </svg>
                     </div>
-                    <h2 className="text-2xl font-bold text-white mb-3">{t('analysisFailed')}</h2>
-                    <p className="text-gray-400 mb-8 leading-relaxed">{error}</p>
+                    <h2 className="text-2xl font-bold text-text-white mb-3">{t('analysisFailed')}</h2>
+                    <p className="text-text-muted mb-8 leading-relaxed">{error}</p>
                     <button
                       onClick={reset}
-                      className="w-full py-4 bg-gray-700 text-white font-bold rounded-xl hover:bg-gray-600 transition-all shadow-lg hover:shadow-xl active:scale-95"
+                      className="w-full py-4 bg-primary text-text-white font-bold rounded-xl hover:bg-opacity-90 transition-all shadow-lg hover:shadow-xl active:scale-95"
                     >
                       {t('tryAgainButton')}
                     </button>
@@ -358,7 +358,7 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-gray-900 font-sans text-gray-200 selection:bg-emerald-900 selection:text-emerald-100 transition-colors duration-300">
+    <div className="min-h-screen flex flex-col bg-background font-sans text-text-white selection:bg-secondary/20 selection:text-secondary transition-colors duration-300">
       {session && <Header currentTab={state} onNavigate={setState} onLogout={handleLogout} />}
 
       <main className="flex-1 flex flex-col items-center justify-center p-4 w-full max-w-7xl mx-auto pt-24">

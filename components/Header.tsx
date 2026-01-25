@@ -66,11 +66,11 @@ const Header: React.FC<HeaderProps> = ({ currentTab, onNavigate, onLogout }) => 
         <div className="flex justify-end md:justify-center pointer-events-auto">
           <div
             ref={navRef}
-            className="hidden md:flex items-center bg-gray-800/80 backdrop-blur-lg p-2 rounded-full border border-gray-700/50 shadow-lg"
+            className="hidden md:flex items-center bg-primary/80 backdrop-blur-lg p-2 rounded-full border border-white/10 shadow-lg"
             onMouseLeave={handleMouseLeave}
           >
             <div
-              className="absolute bg-gray-700/80 rounded-full shadow-inner shadow-black/20 transition-all duration-300 ease-in-out"
+              className="absolute bg-card-background/80 rounded-full shadow-inner shadow-black/20 transition-all duration-300 ease-in-out"
               style={indicatorStyle}
             />
 
@@ -78,17 +78,17 @@ const Header: React.FC<HeaderProps> = ({ currentTab, onNavigate, onLogout }) => 
               className="flex items-center space-x-3 cursor-pointer group z-10 px-2"
               onClick={() => handleNavigate(AppState.IDLE)}
             >
-              <div className="bg-gradient-to-br from-emerald-500 to-teal-400 p-2 rounded-full shadow-lg shadow-emerald-800/20 group-hover:scale-105 group-hover:shadow-emerald-700/30 transition-all duration-300">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <div className="bg-gradient-to-br from-secondary to-accent p-2 rounded-full shadow-lg shadow-accent/20 group-hover:scale-105 group-hover:shadow-accent/30 transition-all duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                 </svg>
               </div>
-              <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-emerald-500 to-teal-400 tracking-tight hidden lg:block">
+              <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-secondary to-accent tracking-tight hidden lg:block">
                 {t('appTitle')}
               </span>
             </div>
 
-            <div className="w-px h-6 bg-gray-700 mx-2 lg:mx-4 z-10"></div>
+            <div className="w-px h-6 bg-white/10 mx-2 lg:mx-4 z-10"></div>
 
             {navItems.map((item) => {
               const isActive = currentTab === item.state;
@@ -100,18 +100,18 @@ const Header: React.FC<HeaderProps> = ({ currentTab, onNavigate, onLogout }) => 
                   onMouseEnter={handleMouseEnter}
                   className="relative flex items-center gap-2 px-3 lg:px-4 py-2 rounded-full text-sm font-medium transition-colors duration-300 z-10"
                 >
-                  <span className={isActive ? 'text-emerald-300' : 'text-gray-400'}>{item.icon}</span>
-                  <span className={isActive ? 'text-white' : 'text-gray-300'}>{item.label}</span>
+                  <span className={isActive ? 'text-secondary' : 'text-text-muted'}>{item.icon}</span>
+                  <span className={isActive ? 'text-text-white' : 'text-text-muted'}>{item.label}</span>
                 </button>
               );
             })}
 
-            <div className="w-px h-6 bg-gray-700 mx-2 lg:mx-4 z-10"></div>
+            <div className="w-px h-6 bg-white/10 mx-2 lg:mx-4 z-10"></div>
             
             <div className="relative z-10">
               <button
                 onClick={() => setIsLanguageMenuOpen(!isLanguageMenuOpen)}
-                className="flex items-center gap-2 px-3 lg:px-4 py-2 rounded-full text-sm font-medium transition-colors text-gray-300 hover:text-white"
+                className="flex items-center gap-2 px-3 lg:px-4 py-2 rounded-full text-sm font-medium transition-colors text-text-muted hover:text-text-white"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5h12M9 3v2m4 1h6m-6 2h6m-6 2h6M3 21h18M3 17h18M3 13h18M3 9h18" />
@@ -122,7 +122,7 @@ const Header: React.FC<HeaderProps> = ({ currentTab, onNavigate, onLogout }) => 
                 </svg>
               </button>
               {isLanguageMenuOpen && (
-                <div className="absolute top-full right-0 mt-2 w-48 bg-gray-800 rounded-lg shadow-lg border border-gray-700/50 overflow-hidden">
+                <div className="absolute top-full right-0 mt-2 w-48 bg-primary rounded-lg shadow-lg border border-white/10 overflow-hidden">
                   {supportedLanguages.map(lang => (
                     <button
                       key={lang.code}
@@ -130,7 +130,7 @@ const Header: React.FC<HeaderProps> = ({ currentTab, onNavigate, onLogout }) => 
                         setCurrentLanguage(lang.code);
                         setIsLanguageMenuOpen(false);
                       }}
-                      className="w-full text-left px-4 py-2 text-sm text-gray-300 hover:bg-gray-700"
+                      className="w-full text-left px-4 py-2 text-sm text-text-muted hover:bg-card-background"
                     >
                       {lang.name}
                     </button>
@@ -141,13 +141,13 @@ const Header: React.FC<HeaderProps> = ({ currentTab, onNavigate, onLogout }) => 
 
             <button
               onClick={handleLogoutClick}
-              className="relative px-3 lg:px-4 py-2 rounded-full text-sm font-medium transition-colors text-gray-400 hover:text-red-400 hover:bg-red-900/30 z-10"
+              className="relative px-3 lg:px-4 py-2 rounded-full text-sm font-medium transition-colors text-text-muted hover:text-red-400 hover:bg-red-900/30 z-10"
             >
               {t('logoutButton')}
             </button>
             <button
               onClick={() => handleNavigate(AppState.CAPTURING)}
-              className="relative ml-2 bg-gradient-to-br from-emerald-500 to-teal-400 text-white px-4 lg:px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 shadow-lg shadow-emerald-800/20 hover:shadow-2xl hover:shadow-emerald-800/30 hover:-translate-y-0.5 active:translate-y-0 z-10 whitespace-nowrap"
+              className="relative ml-2 bg-gradient-to-br from-secondary to-accent text-primary px-4 lg:px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 shadow-lg shadow-accent/20 hover:shadow-2xl hover:shadow-accent/30 hover:-translate-y-0.5 active:translate-y-0 z-10 whitespace-nowrap"
             >
               {t('newScanButton')}
             </button>
@@ -159,7 +159,7 @@ const Header: React.FC<HeaderProps> = ({ currentTab, onNavigate, onLogout }) => 
       <div className="md:hidden fixed top-4 right-4 z-50">
         <button
           onClick={() => setIsMobileMenuOpen(true)}
-          className="p-3 bg-gray-800/80 backdrop-blur-lg text-white rounded-full transition-colors focus:outline-none shadow-lg border border-gray-700/50"
+          className="p-3 bg-primary/80 backdrop-blur-lg text-text-white rounded-full transition-colors focus:outline-none shadow-lg border border-white/10"
         >
           <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
@@ -181,17 +181,17 @@ const Header: React.FC<HeaderProps> = ({ currentTab, onNavigate, onLogout }) => 
 
         {/* Drawer Panel */}
         <div
-          className={`absolute top-0 right-0 h-full w-[85%] max-w-sm bg-gray-900/95 backdrop-blur-xl border-l border-gray-700/50 shadow-2xl transform transition-transform duration-300 ease-out ${
+          className={`absolute top-0 right-0 h-full w-[85%] max-w-sm bg-card-background/95 backdrop-blur-xl border-l border-white/10 shadow-2xl transform transition-transform duration-300 ease-out ${
             isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
           }`}
         >
           <div className="flex flex-col h-full p-6">
             {/* Drawer Header */}
             <div className="flex justify-between items-center mb-8">
-              <span className="text-xl font-bold text-white">{t('menu')}</span>
+              <span className="text-xl font-bold text-text-white">{t('menu')}</span>
               <button
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="p-2 text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg transition-colors"
+                className="p-2 text-text-muted hover:text-text-white hover:bg-primary rounded-lg transition-colors"
               >
                 <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -207,8 +207,8 @@ const Header: React.FC<HeaderProps> = ({ currentTab, onNavigate, onLogout }) => 
                   onClick={() => handleNavigate(item.state)}
                   className={`w-full flex items-center gap-4 text-left px-4 py-3 rounded-xl text-lg font-medium transition-colors ${
                     currentTab === item.state 
-                      ? 'bg-emerald-600/20 text-emerald-300 border border-emerald-500/20' 
-                      : 'text-gray-300 hover:text-white hover:bg-gray-800'
+                      ? 'bg-secondary/20 text-secondary border border-secondary/20' 
+                      : 'text-text-muted hover:text-text-white hover:bg-primary'
                   }`}
                 >
                   {item.icon}
@@ -218,17 +218,17 @@ const Header: React.FC<HeaderProps> = ({ currentTab, onNavigate, onLogout }) => 
             </div>
 
             {/* Footer Actions */}
-            <div className="mt-auto space-y-4 pt-6 border-t border-gray-800">
+            <div className="mt-auto space-y-4 pt-6 border-t border-white/10">
               <button
                 onClick={() => handleNavigate(AppState.CAPTURING)}
-                className="w-full bg-gradient-to-br from-emerald-500 to-teal-400 text-white px-6 py-4 rounded-xl text-lg font-semibold transition-all duration-300 shadow-lg shadow-emerald-800/20 hover:shadow-2xl hover:shadow-emerald-800/30 active:scale-95 flex items-center justify-center gap-2"
+                className="w-full bg-gradient-to-br from-secondary to-accent text-primary px-6 py-4 rounded-xl text-lg font-semibold transition-all duration-300 shadow-lg shadow-accent/20 hover:shadow-2xl hover:shadow-accent/30 active:scale-95 flex items-center justify-center gap-2"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
                 {t('newScanButton')}
               </button>
               <button
                 onClick={handleLogoutClick}
-                className="w-full text-center px-4 py-3 rounded-xl text-lg font-medium transition-colors text-gray-400 hover:text-red-400 hover:bg-red-900/20"
+                className="w-full text-center px-4 py-3 rounded-xl text-lg font-medium transition-colors text-text-muted hover:text-red-400 hover:bg-red-900/20"
               >
                 {t('logoutButton')}
               </button>

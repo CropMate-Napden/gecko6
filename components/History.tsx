@@ -15,19 +15,19 @@ const History: React.FC<HistoryProps> = ({ history, onSelectItem }) => {
     <div className="max-w-6xl mx-auto px-4 py-8 w-full">
       <div className="mb-8 sm:mb-10 flex justify-between items-center">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-white mb-2">{t('diagnosticHistory')}</h1>
-          <p className="text-sm sm:text-base text-gray-400">{t('pastPromptsAndResults')}</p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-text-white mb-2">{t('diagnosticHistory')}</h1>
+          <p className="text-sm sm:text-base text-text-muted">{t('pastPromptsAndResults')}</p>
         </div>
       </div>
 
       {history.length === 0 ? (
-        <div className="text-center py-16 sm:py-20 bg-gray-800 rounded-3xl border border-gray-700">
-          <div className="w-16 h-16 sm:w-20 sm:h-20 bg-gray-700 rounded-full flex items-center justify-center mx-auto mb-6">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 sm:h-10 sm:w-10 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <div className="text-center py-16 sm:py-20 bg-card-background rounded-3xl border border-primary">
+          <div className="w-16 h-16 sm:w-20 sm:h-20 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 sm:h-10 sm:w-10 text-text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
           </div>
-          <p className="text-gray-400 font-medium text-sm sm:text-base">{t('noDiagnosticHistory')}</p>
+          <p className="text-text-muted font-medium text-sm sm:text-base">{t('noDiagnosticHistory')}</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
@@ -35,7 +35,7 @@ const History: React.FC<HistoryProps> = ({ history, onSelectItem }) => {
             <div 
               key={item.id}
               onClick={() => onSelectItem(item)}
-              className="bg-gray-800 rounded-2xl overflow-hidden shadow-sm border border-gray-700 hover:shadow-xl hover:shadow-emerald-900/20 hover:border-emerald-800 transition-all group cursor-pointer"
+              className="bg-card-background rounded-2xl overflow-hidden shadow-sm border border-primary hover:shadow-xl hover:shadow-secondary/10 hover:border-secondary/20 transition-all group cursor-pointer"
             >
               <div className="relative h-40 sm:h-48">
                 <img 
@@ -51,13 +51,13 @@ const History: React.FC<HistoryProps> = ({ history, onSelectItem }) => {
               </div>
               <div className="p-4 sm:p-5">
                 <div className="flex justify-between items-start mb-2">
-                  <h3 className="font-bold text-white text-base sm:text-lg">{item.result.cropName}</h3>
-                  <span className="text-xs text-gray-400">{new Date(item.timestamp).toLocaleDateString()}</span>
+                  <h3 className="font-bold text-text-white text-base sm:text-lg">{item.result.cropName}</h3>
+                  <span className="text-xs text-text-muted">{new Date(item.timestamp).toLocaleDateString()}</span>
                 </div>
-                <p className="text-xs sm:text-sm text-gray-400 line-clamp-2">
+                <p className="text-xs sm:text-sm text-text-muted line-clamp-2">
                   {item.result.healthStatus === 'Diseased' ? item.result.diseaseName : t('noDiseaseDetected')}
                 </p>
-                <div className="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-gray-700 flex items-center justify-between text-emerald-400 text-xs sm:text-sm font-bold">
+                <div className="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-primary flex items-center justify-between text-secondary text-xs sm:text-sm font-bold">
                   {t('viewFullReport')}
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3 sm:h-4 sm:w-4" viewBox="0 0 20 20" fill="currentColor">
                     <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />

@@ -57,22 +57,17 @@ const CameraView: React.FC<CameraViewProps> = ({ onCapture, onCancel }) => {
 
   return (
       // FORCE FULLSCREEN OVERRIDE
-      // !fixed = Force fixed positioning
-      // !inset-0 = Force cover all 4 corners
-      // !z-[999999] = Absurdly high z-index to sit on top of any footer/navbar
-      // !bg-[#0b1120] = Matches your dark app background (based on screenshots) so it feels seamless
-      // !h-[100dvh] = Forces full dynamic viewport height (fixes mobile browser bar issues)
-      <div className="!fixed !inset-0 !z-[999999] flex items-center justify-center p-4 w-full h-full">
+      <div className="!fixed !inset-0 !z-[999999] flex items-center justify-center p-4 w-full h-full bg-background/50 backdrop-blur-lg">
 
         {/* Container Card */}
-        <div className="relative w-full max-w-lg bg-gray-900 border border-gray-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+        <div className="relative w-full max-w-lg bg-card-background border border-primary rounded-2xl shadow-2xl overflow-hidden flex flex-col">
 
           {/* Header */}
-          <div className="p-4 bg-gray-900 flex justify-between items-center z-10 border-b border-gray-800">
-            <span className="text-white font-medium pl-2">New Scan</span>
+          <div className="p-4 bg-card-background flex justify-between items-center z-10 border-b border-primary">
+            <span className="text-text-white font-medium pl-2">New Scan</span>
             <button
                 onClick={onCancel}
-                className="p-2 rounded-full bg-gray-800 text-gray-400 hover:text-white hover:bg-gray-700 transition-colors"
+                className="p-2 rounded-full bg-primary text-text-muted hover:text-text-white hover:bg-opacity-90 transition-colors"
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -99,22 +94,22 @@ const CameraView: React.FC<CameraViewProps> = ({ onCapture, onCancel }) => {
             {/* Guide Overlay */}
             <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
               <div className="w-64 h-64 border border-white/30 rounded-lg relative shadow-[0_0_0_9999px_rgba(0,0,0,0.5)]">
-                <div className="absolute top-0 left-0 w-6 h-6 border-l-2 border-t-2 border-emerald-500 -ml-[1px] -mt-[1px]"></div>
-                <div className="absolute top-0 right-0 w-6 h-6 border-r-2 border-t-2 border-emerald-500 -mr-[1px] -mt-[1px]"></div>
-                <div className="absolute bottom-0 left-0 w-6 h-6 border-l-2 border-b-2 border-emerald-500 -ml-[1px] -mb-[1px]"></div>
-                <div className="absolute bottom-0 right-0 w-6 h-6 border-r-2 border-b-2 border-emerald-500 -mr-[1px] -mb-[1px]"></div>
+                <div className="absolute top-0 left-0 w-6 h-6 border-l-2 border-t-2 border-accent -ml-[1px] -mt-[1px]"></div>
+                <div className="absolute top-0 right-0 w-6 h-6 border-r-2 border-t-2 border-accent -mr-[1px] -mt-[1px]"></div>
+                <div className="absolute bottom-0 left-0 w-6 h-6 border-l-2 border-b-2 border-accent -ml-[1px] -mb-[1px]"></div>
+                <div className="absolute bottom-0 right-0 w-6 h-6 border-r-2 border-b-2 border-accent -mr-[1px] -mb-[1px]"></div>
               </div>
             </div>
           </div>
 
           {/* Footer with Capture Button */}
-          <div className="p-6 bg-gray-900 flex justify-center border-t border-gray-800">
+          <div className="p-6 bg-card-background flex justify-center border-t border-primary">
             <button
                 onClick={takePhoto}
                 className="group relative flex items-center justify-center"
             >
-              <div className="w-16 h-16 rounded-full border-4 border-emerald-500 transition-all group-active:scale-95"></div>
-              <div className="absolute w-12 h-12 bg-white rounded-full transition-all group-hover:scale-90"></div>
+              <div className="w-16 h-16 rounded-full border-4 border-accent transition-all group-active:scale-95"></div>
+              <div className="absolute w-12 h-12 bg-text-white rounded-full transition-all group-hover:scale-90"></div>
             </button>
           </div>
 

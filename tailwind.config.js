@@ -7,7 +7,17 @@ export default {
     "./App.tsx",
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        'primary': '#0F172A',
+        'secondary': '#6EE7B7',
+        'accent': '#A3E635',
+        'background': '#020617',
+        'card-background': '#0B1220',
+        'text-white': '#F8FAFC',
+        'text-muted': '#94A3B8',
+      }
+    },
   },
   plugins: [],
 }
