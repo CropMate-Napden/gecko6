@@ -50,14 +50,14 @@ const generateContentWithFallback = async (request: Omit<GenerateContentRequest,
 
 // --- 3. REFACTORED API CALLS ---
 
-export const analyzeCropImage = async (base64Image: string, language: string): Promise<AnalysisResult> => {
+export const analyzeCropImage = async (base64Image: string, language: string, currencySymbol: string, currencyCode: string): Promise<AnalysisResult> => {
   const systemInstruction = `
     You are an expert agronomist, plant pathologist, and agricultural economist.
     Analyze the provided image of a crop or plant with "Chain-of-Thought" reasoning.
     1. **Visual Evidence:** Describe *exactly* where you see the issue.
     2. **Diagnosis:** Identify the crop and health status.
     3. **Impact Analysis:** Estimate potential yield loss if untreated.
-    4. **Treatment & Pricing:** Recommend treatments and estimate current market prices.
+    4. **Treatment & Pricing:** Recommend treatments and estimate current market prices using the currency symbol "${currencySymbol}" and currency code "${currencyCode}".
     5. **Action Plan:** Define the single "Next Best Step".
     Return the result in a strict JSON format, with all text translated to the language code: ${language}.
   `;

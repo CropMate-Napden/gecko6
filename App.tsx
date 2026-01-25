@@ -83,6 +83,42 @@ const sortLanguages = (languages: Language[]): Language[] => {
 
 export const supportedLanguages: Language[] = sortLanguages(allLanguages);
 
+// Define the language to currency mapping
+const languageCurrencyMap: { [key: string]: { symbol: string; code: string } } = {
+  // Indian Regional & Tribal Languages (using INR)
+  'as': { symbol: '₹', code: 'INR' }, // Assamese
+  'bn': { symbol: '₹', code: 'INR' }, // Bengali
+  'doi': { symbol: '₹', code: 'INR' }, // Dogri
+  'gu': { symbol: '₹', code: 'INR' }, // Gujarati
+  'hi': { symbol: '₹', code: 'INR' }, // Hindi
+  'kn': { symbol: '₹', code: 'INR' }, // Kannada
+  'ks': { symbol: '₹', code: 'INR' }, // Kashmiri
+  'kok': { symbol: '₹', code: 'INR' }, // Konkani
+  'mai': { symbol: '₹', code: 'INR' }, // Maithili
+  'ml': { symbol: '₹', code: 'INR' }, // Malayalam
+  'mni': { symbol: '₹', code: 'INR' }, // Manipuri
+  'mr': { symbol: '₹', code: 'INR' }, // Marathi
+  'ne': { symbol: 'रू', code: 'NPR' }, // Nepali (Nepal Rupee) - assuming Nepal context for Nepali
+  'or': { symbol: '₹', code: 'INR' }, // Odia
+  'pa': { symbol: '₹', code: 'INR' }, // Punjabi
+  'sat': { symbol: '₹', code: 'INR' }, // Santali
+  'sd': { symbol: '₹', code: 'INR' }, // Sindhi
+  'ta': { symbol: '₹', code: 'INR' }, // Tamil
+  'te': { symbol: '₹', code: 'INR' }, // Telugu
+  'ur': { symbol: '₹', code: 'INR' }, // Urdu (India) - could be PKR for Pakistan
+  // International Languages
+  'ar': { symbol: '﷼', code: 'SAR' }, // Arabic (Saudi Riyal, common for AI)
+  'zh': { symbol: '¥', code: 'CNY' }, // Chinese (Yuan)
+  'en': { symbol: '$', code: 'USD' }, // English (US Dollar)
+  'fr': { symbol: '€', code: 'EUR' }, // French (Euro, common for AI)
+  'de': { symbol: '€', code: 'EUR' }, // German (Euro)
+  'ja': { symbol: '¥', code: 'JPY' }, // Japanese (Yen)
+  'pt': { symbol: '€', code: 'EUR' }, // Portuguese (Euro)
+  'ru': { symbol: '₽', code: 'RUB' }, // Russian (Ruble)
+  'es': { symbol: '€', code: 'EUR' }, // Spanish (Euro, common for AI)
+};
+
+
 const App: React.FC = () => {
   const { t, currentLanguage } = useLanguage();
   const [state, setState] = useState<AppState>(AppState.IDLE);
@@ -200,7 +236,8 @@ const App: React.FC = () => {
     setError(null);
 
     try {
-      const result = await analyzeCropImage(base64, currentLanguage);
+      const currency = languageCurrencyMap[currentLanguage] || languageCurrencyMap['en']; // Default to USD if not found
+      const result = await analyzeCropImage(base64, currentLanguage, currency.symbol, currency.code);
       setAnalysis(result);
       setState(AppState.RESULT);
       await saveToHistory(base64, result);
