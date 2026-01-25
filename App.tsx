@@ -361,7 +361,7 @@ const App: React.FC = () => {
     <div className="min-h-screen flex flex-col bg-background font-sans text-text-white selection:bg-secondary/20 selection:text-secondary transition-colors duration-300">
       {session && <Header currentTab={state} onNavigate={setState} onLogout={handleLogout} />}
 
-      <main className="flex-1 flex flex-col items-center justify-center p-4 w-full max-w-7xl mx-auto pt-24">
+      <main className={`flex-1 flex flex-col items-center justify-center p-4 w-full max-w-7xl mx-auto ${session ? 'pt-24' : ''}`}>
         {renderContent()}
       </main>
 
