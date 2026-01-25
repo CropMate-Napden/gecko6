@@ -9,6 +9,7 @@ import History from './components/History';
 import Resources from './components/Resources';
 import Chat from './components/Chat';
 import Auth from './components/Auth';
+import PWAInstallPrompt from './components/PWAInstallPrompt'; // Import the PWAInstallPrompt component
 import { analyzeCropImage } from './services/geminiService';
 import { AnalysisResult, AppState, HistoryItem } from './types';
 import { supabase } from './services/supabaseService';
@@ -73,6 +74,7 @@ const App: React.FC = () => {
   const [history, setHistory] = useState<HistoryItem[]>([]);
   const [session, setSession] = useState<Session | null>(null);
   const [username, setUsername] = useState<string | null>(null);
+  const [deferredPrompt, setDeferredPrompt] = useState<Event | null>(null); // State for PWA prompt
 
   const getProfile = useCallback(async (userId: string) => {
     const { data, error } = await supabase
@@ -111,6 +113,24 @@ const App: React.FC = () => {
 
     return () => subscription.unsubscribe();
   }, [getProfile]);
+
+  // PWA Install Prompt Logic
+  useEffect(() => {
+    const handler = (e: Event) => {
+      e.preventDefault();
+      setDeferredPrompt(e);
+    };
+
+    window.addEventListener('beforeinstallprompt', handler);
+
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handler);
+    };
+  }, []);
+
+  const closePWAInstallPrompt = () => {
+    setDeferredPrompt(null);
+  };
 
   const fetchHistoryFromSupabase = useCallback(async (userId: string) => {
     const { data, error } = await supabase
@@ -357,6 +377,8 @@ const App: React.FC = () => {
     );
   };
 
+  const isMobile = /Mobi|Android/i.test(navigator.userAgent);
+
   return (
     <div className="min-h-screen flex flex-col bg-background font-sans text-text-white selection:bg-secondary/20 selection:text-secondary transition-colors duration-300">
       {session && <Header currentTab={state} onNavigate={setState} onLogout={handleLogout} />}
@@ -373,6 +395,10 @@ const App: React.FC = () => {
           100% { top: 100%; opacity: 0; }
         }
       `}</style>
+
+      {isMobile && deferredPrompt && (
+        <PWAInstallPrompt deferredPrompt={deferredPrompt} onClose={closePWAInstallPrompt} />
+      )}
     </div>
   );
 };
