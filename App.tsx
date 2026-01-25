@@ -32,36 +32,38 @@ export type Language = {
   name: string;
 };
 
-export const supportedLanguages: Language[] = [ // Added export here
-  { code: 'en', name: 'English' },
-  { code: 'hi', name: 'Hindi' },
-  { code: 'bn', name: 'Bengali' },
-  { code: 'mr', name: 'Marathi' },
-  { code: 'te', name: 'Telugu' },
-  { code: 'ta', name: 'Tamil' },
-  { code: 'gu', name: 'Gujarati' },
-  { code: 'ur', name: 'Urdu' },
-  { code: 'kn', name: 'Kannada' },
-  { code: 'or', name: 'Odia' },
-  { code: 'ml', name: 'Malayalam' },
-  { code: 'pa', name: 'Punjabi' },
+export const supportedLanguages: Language[] = [
+  // Indian Regional & Tribal Languages
   { code: 'as', name: 'Assamese' },
-  { code: 'mai', name: 'Maithili' },
-  { code: 'sat', name: 'Santali' },
-  { code: 'ks', name: 'Kashmiri' },
-  { code: 'ne', name: 'Nepali' },
-  { code: 'sd', name: 'Sindhi' },
-  { code: 'kok', name: 'Konkani' },
+  { code: 'bn', name: 'Bengali' },
   { code: 'doi', name: 'Dogri' },
+  { code: 'gu', name: 'Gujarati' },
+  { code: 'hi', name: 'Hindi' },
+  { code: 'kn', name: 'Kannada' },
+  { code: 'ks', name: 'Kashmiri' },
+  { code: 'kok', name: 'Konkani' },
+  { code: 'mai', name: 'Maithili' },
+  { code: 'ml', name: 'Malayalam' },
   { code: 'mni', name: 'Manipuri' },
-  { code: 'es', name: 'Spanish' },
+  { code: 'mr', name: 'Marathi' },
+  { code: 'ne', name: 'Nepali' },
+  { code: 'or', name: 'Odia' },
+  { code: 'pa', name: 'Punjabi' },
+  { code: 'sat', name: 'Santali' },
+  { code: 'sd', name: 'Sindhi' },
+  { code: 'ta', name: 'Tamil' },
+  { code: 'te', name: 'Telugu' },
+  { code: 'ur', name: 'Urdu' },
+  // International Languages
+  { code: 'ar', name: 'Arabic' },
+  { code: 'zh', name: 'Chinese (Simplified)' },
+  { code: 'en', name: 'English' },
   { code: 'fr', name: 'French' },
   { code: 'de', name: 'German' },
-  { code: 'zh', name: 'Chinese' },
   { code: 'ja', name: 'Japanese' },
-  { code: 'ar', name: 'Arabic' },
-  { code: 'ru', name: 'Russian' },
   { code: 'pt', name: 'Portuguese' },
+  { code: 'ru', name: 'Russian' },
+  { code: 'es', name: 'Spanish' },
 ];
 
 const App: React.FC = () => {
@@ -73,7 +75,6 @@ const App: React.FC = () => {
   const [history, setHistory] = useState<HistoryItem[]>([]);
   const [session, setSession] = useState<Session | null>(null);
   const [username, setUsername] = useState<string | null>(null);
-  const [deferredPrompt, setDeferredPrompt] = useState<Event | null>(null); // State for PWA prompt
 
   const getProfile = useCallback(async (userId: string) => {
     const { data, error } = await supabase
@@ -112,24 +113,6 @@ const App: React.FC = () => {
 
     return () => subscription.unsubscribe();
   }, [getProfile]);
-
-  // PWA Install Prompt Logic
-  useEffect(() => {
-    const handler = (e: Event) => {
-      e.preventDefault();
-      setDeferredPrompt(e);
-    };
-
-    window.addEventListener('beforeinstallprompt', handler);
-
-    return () => {
-      window.removeEventListener('beforeinstallprompt', handler);
-    };
-  }, []);
-
-  const clearDeferredPrompt = () => {
-    setDeferredPrompt(null);
-  };
 
   const fetchHistoryFromSupabase = useCallback(async (userId: string) => {
     const { data, error } = await supabase
@@ -383,8 +366,6 @@ const App: React.FC = () => {
           currentTab={state} 
           onNavigate={setState} 
           onLogout={handleLogout} 
-          deferredPrompt={deferredPrompt} 
-          clearDeferredPrompt={clearDeferredPrompt} 
         />
       )}
 

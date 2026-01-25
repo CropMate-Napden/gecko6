@@ -7,11 +7,9 @@ interface HeaderProps {
   currentTab: AppState;
   onNavigate: (state: AppState) => void;
   onLogout: () => void;
-  deferredPrompt: Event | null; // Add deferredPrompt to props
-  clearDeferredPrompt: () => void; // Add clearDeferredPrompt to props
 }
 
-const Header: React.FC<HeaderProps> = ({ currentTab, onNavigate, onLogout, deferredPrompt, clearDeferredPrompt }) => {
+const Header: React.FC<HeaderProps> = ({ currentTab, onNavigate, onLogout }) => {
   const { t, currentLanguage, setCurrentLanguage, supportedLanguages } = useLanguage();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isLanguageMenuOpen, setIsLanguageMenuOpen] = useState(false);
@@ -33,21 +31,6 @@ const Header: React.FC<HeaderProps> = ({ currentTab, onNavigate, onLogout, defer
   const handleLogoutClick = () => {
     onLogout();
     setIsMobileMenuOpen(false);
-  };
-
-  const handleInstallClick = async () => {
-    if (deferredPrompt) {
-      (deferredPrompt as any).prompt();
-      const { outcome } = await (deferredPrompt as any).userChoice;
-      console.log(`User response to the install prompt: ${outcome}`);
-      if (outcome === 'accepted') {
-        console.log('User accepted the PWA install prompt');
-      } else {
-        console.log('User dismissed the PWA install prompt');
-      }
-      clearDeferredPrompt(); // Clear the prompt after user interaction
-      setIsMobileMenuOpen(false); // Close mobile menu after interaction
-    }
   };
 
   const updateIndicator = (element: HTMLElement | null) => {
@@ -156,18 +139,6 @@ const Header: React.FC<HeaderProps> = ({ currentTab, onNavigate, onLogout, defer
               )}
             </div>
 
-            {deferredPrompt && ( // PWA Install Button for Desktop
-              <button
-                onClick={handleInstallClick}
-                className="relative px-3 lg:px-4 py-2 rounded-full text-sm font-medium transition-colors text-secondary hover:text-accent hover:bg-secondary/20 z-10 ml-2"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 inline-block mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                </svg>
-                {t('installAppButton')}
-              </button>
-            )}
-
             <button
               onClick={handleLogoutClick}
               className="relative px-3 lg:px-4 py-2 rounded-full text-sm font-medium transition-colors text-text-muted hover:text-red-400 hover:bg-red-900/30 z-10"
@@ -245,17 +216,6 @@ const Header: React.FC<HeaderProps> = ({ currentTab, onNavigate, onLogout, defer
                 </button>
               ))}
 
-              {deferredPrompt && ( // PWA Install Button for Mobile
-                <button
-                  onClick={handleInstallClick}
-                  className="w-full flex items-center gap-4 text-left px-4 py-3 rounded-xl text-lg font-medium transition-colors text-secondary hover:text-accent hover:bg-secondary/20"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                  </svg>
-                  {t('installAppButton')}
-                </button>
-              )}
             </div>
 
             {/* Footer Actions */}
