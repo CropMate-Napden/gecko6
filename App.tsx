@@ -32,8 +32,8 @@ export type Language = {
   name: string;
 };
 
-export const supportedLanguages: Language[] = [
-  // Indian Regional & Tribal Languages
+// Define the full list of languages
+const allLanguages: Language[] = [
   { code: 'as', name: 'Assamese' },
   { code: 'bn', name: 'Bengali' },
   { code: 'doi', name: 'Dogri' },
@@ -54,7 +54,6 @@ export const supportedLanguages: Language[] = [
   { code: 'ta', name: 'Tamil' },
   { code: 'te', name: 'Telugu' },
   { code: 'ur', name: 'Urdu' },
-  // International Languages
   { code: 'ar', name: 'Arabic' },
   { code: 'zh', name: 'Chinese (Simplified)' },
   { code: 'en', name: 'English' },
@@ -65,6 +64,24 @@ export const supportedLanguages: Language[] = [
   { code: 'ru', name: 'Russian' },
   { code: 'es', name: 'Spanish' },
 ];
+
+// Custom sort logic
+const sortLanguages = (languages: Language[]): Language[] => {
+  const english = languages.find(lang => lang.code === 'en');
+  const hindi = languages.find(lang => lang.code === 'hi');
+
+  const others = languages.filter(lang => lang.code !== 'en' && lang.code !== 'hi');
+  others.sort((a, b) => a.name.localeCompare(b.name));
+
+  const sorted: Language[] = [];
+  if (english) sorted.push(english);
+  if (hindi) sorted.push(hindi);
+  sorted.push(...others);
+
+  return sorted;
+};
+
+export const supportedLanguages: Language[] = sortLanguages(allLanguages);
 
 const App: React.FC = () => {
   const { t, currentLanguage } = useLanguage();
